@@ -3,11 +3,44 @@ import db from '@adonisjs/lucid/services/db'
 
 import Account from '#models/account'
 import AccountRating, { recalculateAccountRating } from '#models/account_rating'
+import AccountRatingTransformer from '#transformers/account_rating_transformer'
 import AccountTransformer from '#transformers/account_transformer'
 import { accountUidParamsMessages, accountUidParamsValidator } from '#validators/account'
 import { accountRatingValidator } from '#validators/account_rating'
 
+const ratingsPerPage = 25
+
 export default class AccountRatingsController {
+  async index({ params, request, response, serialize }: HttpContext) {
+    const { uid } = await request.validateUsing(accountUidParamsValidator, {
+      data: params,
+      messagesProvider: accountUidParamsMessages,
+    })
+    const page = Number(request.input('page', 1))
+    if (!Number.isInteger(page) || page < 1) {
+      return response.badRequest({ message: '页码必须为正整数' })
+    }
+
+    const account = await Account.findBy('uid', uid)
+    if (!account) {
+      return serialize({
+        ratings: [],
+        pagination: { total: 0, perPage: ratingsPerPage, currentPage: 1, lastPage: 1 },
+      })
+    }
+
+    const paginator = await AccountRating.query()
+      .where('accountId', account.id)
+      .preload('user', (query) => query.select('id', 'name'))
+      .orderBy('updatedAt', 'desc')
+      .paginate(page, ratingsPerPage)
+
+    return serialize({
+      ratings: AccountRatingTransformer.transform(paginator.all()).useVariant('toAccountHistory'),
+      pagination: paginator.getMeta(),
+    })
+  }
+
   async show({ auth, params, request, serialize }: HttpContext) {
     const { uid } = await request.validateUsing(accountUidParamsValidator, {
       data: params,

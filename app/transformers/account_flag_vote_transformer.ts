@@ -38,4 +38,16 @@ export default class AccountFlagVoteTransformer extends BaseTransformer<AccountF
       updatedAt: this.resource.updatedAt.toISO(),
     }
   }
+
+  toAccountHistory() {
+    return {
+      id: this.resource.id,
+      userId: this.resource.user.id,
+      userName: this.resource.user.name,
+      flagCode: this.resource.accountFlag.flag.code,
+      flagName: this.resource.accountFlag.flag.name,
+      vote: this.resource.vote,
+      updatedAt: this.resource.updatedAt.toISO(),
+    }
+  }
 }

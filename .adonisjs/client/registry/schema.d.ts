@@ -43,6 +43,30 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/accounts_controller').default['show']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'account_flag_votes.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/accounts/:uid/votes'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { uid: ParamValue }
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/account').accountUidParamsValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/account_flag_votes_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/account_flag_votes_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'account_ratings.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/accounts/:uid/ratings'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { uid: ParamValue }
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/account').accountUidParamsValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/account_ratings_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/account_ratings_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'stats.extensions': {
     methods: ["GET","HEAD"]
     pattern: '/api/stats/extensions'

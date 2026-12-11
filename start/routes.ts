@@ -17,6 +17,8 @@ router
     router.get('/', () => ({ hello: 'world' }))
     router.get('flags', [controllers.Flags, 'index'])
     router.get('accounts/:uid', [controllers.Accounts, 'show'])
+    router.get('accounts/:uid/votes', [controllers.AccountFlagVotes, 'index'])
+    router.get('accounts/:uid/ratings', [controllers.AccountRatings, 'index'])
     router
       .group(() => {
         router.get('extensions', [controllers.Stats, 'extensions'])

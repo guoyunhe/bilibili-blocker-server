@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'wouter'
 
 import AccountFlagVotingSection from '../components/AccountFlagVotingSection.js'
+import AccountRatingHistorySection from '../components/AccountRatingHistorySection.js'
 import AccountRatingSection from '../components/AccountRatingSection.js'
+import AccountVoteHistorySection from '../components/AccountVoteHistorySection.js'
 import { getAccount, type AccountDetails } from '../services/accounts.js'
 import { getFlags, sortFlagsByCode, type PublicFlag } from '../services/flags.js'
 import { errorMessage } from '../utils/error_message.js'
@@ -37,6 +39,7 @@ export default function AccountDetailsPage() {
   const [flags, setFlags] = useState<PublicFlag[]>([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [historyRefreshToken, setHistoryRefreshToken] = useState(0)
 
   useEffect(() => {
     let active = true
@@ -75,6 +78,7 @@ export default function AccountDetailsPage() {
 
   function handleAccountUpdated(updatedAccount: AccountDetails) {
     setAccount(mergeAccountWithFlags(updatedAccount, flags))
+    setHistoryRefreshToken((token) => token + 1)
   }
 
   const associatedFlagCount =
@@ -130,6 +134,8 @@ export default function AccountDetailsPage() {
                 uid={uid}
                 onAccountUpdated={handleAccountUpdated}
               />
+              <AccountVoteHistorySection refreshToken={historyRefreshToken} uid={uid} />
+              <AccountRatingHistorySection refreshToken={historyRefreshToken} uid={uid} />
             </>
           )}
         </Stack>

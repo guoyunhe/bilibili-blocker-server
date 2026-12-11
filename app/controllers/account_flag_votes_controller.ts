@@ -8,7 +8,43 @@ import AccountFlagVoteTransformer from '#transformers/account_flag_vote_transfor
 import { accountUidParamsMessages, accountUidParamsValidator } from '#validators/account'
 import { accountFlagVoteValidator } from '#validators/account_flag_vote'
 
+const votesPerPage = 25
+
 export default class AccountFlagVotesController {
+  async index({ params, request, response, serialize }: HttpContext) {
+    const { uid } = await request.validateUsing(accountUidParamsValidator, {
+      data: params,
+      messagesProvider: accountUidParamsMessages,
+    })
+    const page = Number(request.input('page', 1))
+    if (!Number.isInteger(page) || page < 1) {
+      return response.badRequest({ message: '页码必须为正整数' })
+    }
+
+    const account = await Account.findBy('uid', uid)
+    if (!account) {
+      return serialize({
+        votes: [],
+        pagination: { total: 0, perPage: votesPerPage, currentPage: 1, lastPage: 1 },
+      })
+    }
+
+    const paginator = await AccountFlagVote.query()
+      .whereHas('accountFlag', (query) => query.where('accountId', account.id))
+      .whereNot('vote', 0)
+      .preload('user', (query) => query.select('id', 'name'))
+      .preload('accountFlag', (query) => {
+        query.preload('flag', (flagQuery) => flagQuery.select('id', 'code', 'name'))
+      })
+      .orderBy('updatedAt', 'desc')
+      .paginate(page, votesPerPage)
+
+    return serialize({
+      votes: AccountFlagVoteTransformer.transform(paginator.all()).useVariant('toAccountHistory'),
+      pagination: paginator.getMeta(),
+    })
+  }
+
   async show({ auth, params, request, serialize }: HttpContext) {
     const { uid } = await request.validateUsing(accountUidParamsValidator, {
       data: params,

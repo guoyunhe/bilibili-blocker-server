@@ -7,6 +7,8 @@ export type ScannedRoutes = {
     'drive.fs.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
     'flags.index': { paramsTuple?: []; params?: {} }
     'accounts.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
+    'account_flag_votes.index': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
+    'account_ratings.index': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'stats.extensions': { paramsTuple?: []; params?: {} }
     'stats.contributors': { paramsTuple?: []; params?: {} }
     'stats.marked_accounts': { paramsTuple?: []; params?: {} }
@@ -36,6 +38,8 @@ export type ScannedRoutes = {
     'drive.fs.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
     'flags.index': { paramsTuple?: []; params?: {} }
     'accounts.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
+    'account_flag_votes.index': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
+    'account_ratings.index': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'stats.extensions': { paramsTuple?: []; params?: {} }
     'stats.contributors': { paramsTuple?: []; params?: {} }
     'stats.marked_accounts': { paramsTuple?: []; params?: {} }
@@ -53,6 +57,8 @@ export type ScannedRoutes = {
     'drive.fs.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
     'flags.index': { paramsTuple?: []; params?: {} }
     'accounts.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
+    'account_flag_votes.index': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
+    'account_ratings.index': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'stats.extensions': { paramsTuple?: []; params?: {} }
     'stats.contributors': { paramsTuple?: []; params?: {} }
     'stats.marked_accounts': { paramsTuple?: []; params?: {} }

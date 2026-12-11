@@ -24,6 +24,18 @@ const routes = {
     tokens: [{"old":"/api/accounts/:uid","type":0,"val":"api","end":""},{"old":"/api/accounts/:uid","type":0,"val":"accounts","end":""},{"old":"/api/accounts/:uid","type":1,"val":"uid","end":""}],
     types: placeholder as Registry['accounts.show']['types'],
   },
+  'account_flag_votes.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/accounts/:uid/votes',
+    tokens: [{"old":"/api/accounts/:uid/votes","type":0,"val":"api","end":""},{"old":"/api/accounts/:uid/votes","type":0,"val":"accounts","end":""},{"old":"/api/accounts/:uid/votes","type":1,"val":"uid","end":""},{"old":"/api/accounts/:uid/votes","type":0,"val":"votes","end":""}],
+    types: placeholder as Registry['account_flag_votes.index']['types'],
+  },
+  'account_ratings.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/accounts/:uid/ratings',
+    tokens: [{"old":"/api/accounts/:uid/ratings","type":0,"val":"api","end":""},{"old":"/api/accounts/:uid/ratings","type":0,"val":"accounts","end":""},{"old":"/api/accounts/:uid/ratings","type":1,"val":"uid","end":""},{"old":"/api/accounts/:uid/ratings","type":0,"val":"ratings","end":""}],
+    types: placeholder as Registry['account_ratings.index']['types'],
+  },
   'stats.extensions': {
     methods: ["GET","HEAD"],
     pattern: '/api/stats/extensions',

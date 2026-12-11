@@ -21,6 +21,31 @@ export type AccountDetails = {
   flags: AccountFlag[]
 }
 
+export type AccountHistoryPagination = {
+  total: number
+  perPage: number
+  currentPage: number
+  lastPage: number
+}
+
+export type AccountVoteHistoryEntry = {
+  id: number
+  userId: number
+  userName: string
+  flagCode: string
+  flagName: string
+  vote: number
+  updatedAt: string
+}
+
+export type AccountRatingHistoryEntry = {
+  id: number
+  userId: number
+  userName: string
+  rating: number
+  updatedAt: string
+}
+
 type ApiEnvelope<T> = {
   data: T
 }
@@ -54,6 +79,34 @@ export async function getAccount(uid: string) {
   })
 
   return readResponse<AccountDetails>(response, '查询账号失败，请稍后重试')
+}
+
+export async function getAccountVoteHistory(uid: string, page: number) {
+  const response = await fetch(
+    `/api/accounts/${encodeURIComponent(uid)}/votes?page=${encodeURIComponent(page)}`,
+    {
+      headers: { Accept: 'application/json' },
+    }
+  )
+
+  return readResponse<{
+    votes: AccountVoteHistoryEntry[]
+    pagination: AccountHistoryPagination
+  }>(response, '获取投票历史失败，请稍后重试')
+}
+
+export async function getAccountRatingHistory(uid: string, page: number) {
+  const response = await fetch(
+    `/api/accounts/${encodeURIComponent(uid)}/ratings?page=${encodeURIComponent(page)}`,
+    {
+      headers: { Accept: 'application/json' },
+    }
+  )
+
+  return readResponse<{
+    ratings: AccountRatingHistoryEntry[]
+    pagination: AccountHistoryPagination
+  }>(response, '获取评分历史失败，请稍后重试')
 }
 
 export async function getFlagVote(uid: string, code: string) {
