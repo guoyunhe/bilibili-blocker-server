@@ -1,0 +1,63 @@
+.leaderboard {
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.item:hover {
+  background-color: var(--mantine-color-default-hover);
+}
+
+.rank {
+  flex: 0 0 auto;
+  width: 28px;
+  text-align: center;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--mantine-color-dimmed);
+}
+
+.rank[data-rank='1'] {
+  color: var(--mantine-color-yellow-7);
+}
+
+.rank[data-rank='2'] {
+  color: var(--mantine-color-gray-6);
+}
+
+.rank[data-rank='3'] {
+  color: var(--mantine-color-orange-7);
+}
+
+.name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mantine-color-text);
+}
+
+.votes {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

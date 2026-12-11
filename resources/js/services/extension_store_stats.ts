@@ -61,3 +61,43 @@ export async function getCommunityStats(): Promise<CommunityStats> {
 
   return { contributors, markedAccounts, votes }
 }
+
+export type LeaderboardUser = {
+  id: number
+  name: string
+  voteCount: number
+}
+
+function isLeaderboardUser(value: unknown): value is LeaderboardUser {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'id' in value &&
+    typeof value.id === 'number' &&
+    'name' in value &&
+    typeof value.name === 'string' &&
+    'voteCount' in value &&
+    typeof value.voteCount === 'number' &&
+    Number.isSafeInteger(value.voteCount) &&
+    value.voteCount >= 0
+  )
+}
+
+export async function getLeaderboard(): Promise<LeaderboardUser[]> {
+  const response = await fetch('/api/stats/leaderboard', {
+    headers: { Accept: 'application/json' },
+  })
+  const body = (await response.json()) as ApiEnvelope<{ users: LeaderboardUser[] }> | ApiErrorBody
+
+  if (!response.ok) {
+    const errorBody = body as ApiErrorBody
+    throw new Error(errorBody.message ?? errorBody.errors?.[0]?.message ?? '获取贡献排行榜失败')
+  }
+
+  const users = (body as ApiEnvelope<{ users: LeaderboardUser[] }>).data?.users
+  if (!Array.isArray(users) || !users.every(isLeaderboardUser)) {
+    throw new Error('贡献排行榜接口返回了无效数据')
+  }
+
+  return users
+}

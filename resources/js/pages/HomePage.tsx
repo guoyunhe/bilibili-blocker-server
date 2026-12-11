@@ -19,6 +19,7 @@ import { Odometer } from '@guoyunhe/react-odometer'
 import { useEffect, useState } from 'react'
 
 import AccountSearchForm from '../components/AccountSearchForm.js'
+import ContributorLeaderboard from '../components/ContributorLeaderboard.js'
 import FlagCloud from '../components/FlagCloud.js'
 import {
   getCommunityStats,
@@ -180,6 +181,8 @@ export default function HomePage() {
         <div className={styles.homeSearch}>
           <AccountSearchForm size="lg" />
         </div>
+
+        <ContributorLeaderboard />
 
         <Group gap="md" justify="center" wrap="wrap">
           {extensionDownloads.map(({ browser, store, iconPath, url, userCountLabel }) => {

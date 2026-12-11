@@ -27,6 +27,7 @@ export interface ApiDefinition {
   stats: {
     extensions: typeof routes['stats.extensions']
     contributors: typeof routes['stats.contributors']
+    leaderboard: typeof routes['stats.leaderboard']
     markedAccounts: typeof routes['stats.marked_accounts']
     votes: typeof routes['stats.votes']
   }

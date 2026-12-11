@@ -91,6 +91,18 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/stats_controller').default['contributors']>>>
     }
   }
+  'stats.leaderboard': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/stats/leaderboard'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/stats_controller').default['leaderboard']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/stats_controller').default['leaderboard']>>>
+    }
+  }
   'stats.marked_accounts': {
     methods: ["GET","HEAD"]
     pattern: '/api/stats/marked-accounts'

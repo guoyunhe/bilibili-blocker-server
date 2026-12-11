@@ -48,6 +48,12 @@ const routes = {
     tokens: [{"old":"/api/stats/contributors","type":0,"val":"api","end":""},{"old":"/api/stats/contributors","type":0,"val":"stats","end":""},{"old":"/api/stats/contributors","type":0,"val":"contributors","end":""}],
     types: placeholder as Registry['stats.contributors']['types'],
   },
+  'stats.leaderboard': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/stats/leaderboard',
+    tokens: [{"old":"/api/stats/leaderboard","type":0,"val":"api","end":""},{"old":"/api/stats/leaderboard","type":0,"val":"stats","end":""},{"old":"/api/stats/leaderboard","type":0,"val":"leaderboard","end":""}],
+    types: placeholder as Registry['stats.leaderboard']['types'],
+  },
   'stats.marked_accounts': {
     methods: ["GET","HEAD"],
     pattern: '/api/stats/marked-accounts',

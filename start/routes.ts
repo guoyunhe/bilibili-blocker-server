@@ -23,6 +23,7 @@ router
       .group(() => {
         router.get('extensions', [controllers.Stats, 'extensions'])
         router.get('contributors', [controllers.Stats, 'contributors'])
+        router.get('leaderboard', [controllers.Stats, 'leaderboard'])
         router.get('marked-accounts', [controllers.Stats, 'markedAccounts'])
         router.get('votes', [controllers.Stats, 'votes'])
       })

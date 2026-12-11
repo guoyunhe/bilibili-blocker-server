@@ -11,6 +11,7 @@ export type ScannedRoutes = {
     'account_ratings.index': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'stats.extensions': { paramsTuple?: []; params?: {} }
     'stats.contributors': { paramsTuple?: []; params?: {} }
+    'stats.leaderboard': { paramsTuple?: []; params?: {} }
     'stats.marked_accounts': { paramsTuple?: []; params?: {} }
     'stats.votes': { paramsTuple?: []; params?: {} }
     'users.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -42,6 +43,7 @@ export type ScannedRoutes = {
     'account_ratings.index': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'stats.extensions': { paramsTuple?: []; params?: {} }
     'stats.contributors': { paramsTuple?: []; params?: {} }
+    'stats.leaderboard': { paramsTuple?: []; params?: {} }
     'stats.marked_accounts': { paramsTuple?: []; params?: {} }
     'stats.votes': { paramsTuple?: []; params?: {} }
     'users.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -61,6 +63,7 @@ export type ScannedRoutes = {
     'account_ratings.index': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'stats.extensions': { paramsTuple?: []; params?: {} }
     'stats.contributors': { paramsTuple?: []; params?: {} }
+    'stats.leaderboard': { paramsTuple?: []; params?: {} }
     'stats.marked_accounts': { paramsTuple?: []; params?: {} }
     'stats.votes': { paramsTuple?: []; params?: {} }
     'users.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
