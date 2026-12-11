@@ -12,7 +12,7 @@
     "start": "node bin/server.js",
     "worker": "node ace queue:work",
     "build": "node ace build",
-    "dev": "node ace serve --hmr",
+    "dev": "podman compose up -d && HOST=localhost node ace serve --hmr",
     "test": "node ace test",
     "lint": "eslint .",
     "format": "prettier --write .",
