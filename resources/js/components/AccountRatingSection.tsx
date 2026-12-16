@@ -13,6 +13,8 @@ type AccountRatingSectionProps = {
   onAccountUpdated: (account: AccountDetails) => void
 }
 
+const RATING_LABELS = ['极差', '较差', '一般', '较好', '极好']
+
 export default function AccountRatingSection({
   account,
   uid,
@@ -24,6 +26,7 @@ export default function AccountRatingSection({
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [userRating, setUserRating] = useState<number | null>(null)
+  const [hoverRating, setHoverRating] = useState<number | null>(null)
   const returnTo = createReturnPath(pathname, search, window.location.hash)
   const { rating, ratingCount } = account
 
@@ -78,6 +81,8 @@ export default function AccountRatingSection({
   return (
     <Group align="center" gap="lg" wrap="wrap">
       <Group align="center" gap="xs">
+        <Text c="dimmed">账号质量评分</Text>
+
         <Rating
           aria-label="账号平均评分"
           color="yellow"
@@ -99,7 +104,11 @@ export default function AccountRatingSection({
           size="md"
           value={userRating === null ? 0 : userRating / 20}
           onChange={(stars) => void handleRatingChange(stars)}
+          onHover={(value) => setHoverRating(value === -1 ? null : value)}
         />
+        <Text c="dimmed" miw={32} size="sm">
+          {hoverRating === null ? '' : RATING_LABELS[Math.ceil(hoverRating) - 1]}
+        </Text>
       </Group>
       {error && (
         <Text c="red" role="alert" size="sm">
