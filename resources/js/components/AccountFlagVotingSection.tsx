@@ -5,16 +5,7 @@ import { Link, useLocation, useSearch } from 'wouter'
 
 import FlagVoteCard from './FlagVoteCard.js'
 import { useAuth } from '../contexts/AuthContext.js'
-import {
-  getAccount,
-  getFlagVote,
-  type AccountDetails,
-  type AccountFlag,
-  type VoteDirection,
-  voteForFlag,
-} from '../services/accounts.js'
-import { sendAddRuleUidsMessage } from '../services/extension.js'
-import { errorMessage } from '../utils/error_message.js'
+import type { AccountDetails, AccountFlag } from '../services/accounts.js'
 import { createReturnPath, saveReturnPath } from '../utils/return_path.js'
 
 type AccountFlagVotingSectionProps = {
@@ -28,82 +19,15 @@ export default function AccountFlagVotingSection({
   uid,
   onFlagUpdated,
 }: AccountFlagVotingSectionProps) {
-  const [pathname, navigate] = useLocation()
+  const [pathname] = useLocation()
   const search = useSearch()
   const { authReady, user } = useAuth()
   const [voteError, setVoteError] = useState('')
-  const [votingFlags, setVotingFlags] = useState<Record<string, VoteDirection>>({})
-  const [userVotes, setUserVotes] = useState<Record<string, VoteDirection | null>>({})
-  const [loadingVotes, setLoadingVotes] = useState(false)
-  const flagCodes = account.flags.map(({ code }) => code).join(',')
   const returnTo = createReturnPath(pathname, search, window.location.hash)
 
   useEffect(() => {
-    let active = true
-    setUserVotes({})
     setVoteError('')
-
-    if (!authReady || !user) {
-      setLoadingVotes(false)
-      return () => {
-        active = false
-      }
-    }
-
-    setLoadingVotes(true)
-    const codes = flagCodes ? flagCodes.split(',') : []
-    Promise.all(codes.map(async (code) => [code, await getFlagVote(uid, code)] as const))
-      .then((votes) => {
-        if (active) setUserVotes(Object.fromEntries(votes))
-      })
-      .catch((reason: unknown) => {
-        if (active) setVoteError(errorMessage(reason))
-      })
-      .finally(() => {
-        if (active) setLoadingVotes(false)
-      })
-
-    return () => {
-      active = false
-    }
-  }, [authReady, flagCodes, uid, user?.id])
-
-  async function handleVote(code: string, direction: VoteDirection) {
-    if (!user) {
-      if (returnTo) saveReturnPath(returnTo)
-      navigate('/login')
-      return
-    }
-    if (!user.emailVerifiedAt) {
-      if (returnTo) saveReturnPath(returnTo)
-      navigate('/email/verification/send')
-      return
-    }
-
-    setVoteError('')
-    setVotingFlags((current) => ({ ...current, [code]: direction }))
-    try {
-      await voteForFlag(uid, code, direction)
-      const [updatedAccount, userVote] = await Promise.all([
-        getAccount(uid),
-        getFlagVote(uid, code),
-      ])
-      const updatedFlag = updatedAccount.flags.find((flag) => flag.code === code)
-      if (updatedFlag) onFlagUpdated(updatedFlag)
-      setUserVotes((current) => ({ ...current, [code]: userVote }))
-      if (direction === 'up') {
-        sendAddRuleUidsMessage(code, [uid])
-      }
-    } catch (reason) {
-      setVoteError(errorMessage(reason))
-    } finally {
-      setVotingFlags((current) => {
-        const next = { ...current }
-        delete next[code]
-        return next
-      })
-    }
-  }
+  }, [authReady, uid, user?.id])
 
   return (
     <>
@@ -154,14 +78,10 @@ export default function AccountFlagVotingSection({
           {account.flags.map((flag) => (
             <Grid.Col key={flag.code} span={{ base: 12, sm: 6, md: 4, lg: 3 }}>
               <FlagVoteCard
-                flag={{ ...flag, userVote: userVotes[flag.code] ?? null }}
-                voteDisabled={
-                  !authReady ||
-                  votingFlags[flag.code] !== undefined ||
-                  (!!user && (!user.emailVerifiedAt || loadingVotes))
-                }
-                votingDirection={votingFlags[flag.code] ?? null}
-                onVote={(direction) => void handleVote(flag.code, direction)}
+                flag={flag}
+                uid={uid}
+                onFlagUpdated={onFlagUpdated}
+                onError={setVoteError}
               />
             </Grid.Col>
           ))}
