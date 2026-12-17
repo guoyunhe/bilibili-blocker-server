@@ -9,6 +9,7 @@ import {
   getAccount,
   getFlagVote,
   type AccountDetails,
+  type AccountFlag,
   type VoteDirection,
   voteForFlag,
 } from '../services/accounts.js'
@@ -19,22 +20,19 @@ import { createReturnPath, saveReturnPath } from '../utils/return_path.js'
 type AccountFlagVotingSectionProps = {
   account: AccountDetails
   uid: string
-  onAccountUpdated: (account: AccountDetails) => void
+  onFlagUpdated: (flag: AccountFlag) => void
 }
 
 export default function AccountFlagVotingSection({
   account,
   uid,
-  onAccountUpdated,
+  onFlagUpdated,
 }: AccountFlagVotingSectionProps) {
   const [pathname, navigate] = useLocation()
   const search = useSearch()
   const { authReady, user } = useAuth()
   const [voteError, setVoteError] = useState('')
-  const [votingFlag, setVotingFlag] = useState<{
-    code: string
-    direction: VoteDirection
-  } | null>(null)
+  const [votingFlags, setVotingFlags] = useState<Record<string, VoteDirection>>({})
   const [userVotes, setUserVotes] = useState<Record<string, VoteDirection | null>>({})
   const [loadingVotes, setLoadingVotes] = useState(false)
   const flagCodes = account.flags.map(({ code }) => code).join(',')
@@ -83,14 +81,15 @@ export default function AccountFlagVotingSection({
     }
 
     setVoteError('')
-    setVotingFlag({ code, direction })
+    setVotingFlags((current) => ({ ...current, [code]: direction }))
     try {
       await voteForFlag(uid, code, direction)
       const [updatedAccount, userVote] = await Promise.all([
         getAccount(uid),
         getFlagVote(uid, code),
       ])
-      onAccountUpdated(updatedAccount)
+      const updatedFlag = updatedAccount.flags.find((flag) => flag.code === code)
+      if (updatedFlag) onFlagUpdated(updatedFlag)
       setUserVotes((current) => ({ ...current, [code]: userVote }))
       if (direction === 'up') {
         sendAddRuleUidsMessage(code, [uid])
@@ -98,7 +97,11 @@ export default function AccountFlagVotingSection({
     } catch (reason) {
       setVoteError(errorMessage(reason))
     } finally {
-      setVotingFlag(null)
+      setVotingFlags((current) => {
+        const next = { ...current }
+        delete next[code]
+        return next
+      })
     }
   }
 
@@ -154,10 +157,10 @@ export default function AccountFlagVotingSection({
                 flag={{ ...flag, userVote: userVotes[flag.code] ?? null }}
                 voteDisabled={
                   !authReady ||
-                  votingFlag !== null ||
+                  votingFlags[flag.code] !== undefined ||
                   (!!user && (!user.emailVerifiedAt || loadingVotes))
                 }
-                votingDirection={votingFlag?.code === flag.code ? votingFlag.direction : null}
+                votingDirection={votingFlags[flag.code] ?? null}
                 onVote={(direction) => void handleVote(flag.code, direction)}
               />
             </Grid.Col>

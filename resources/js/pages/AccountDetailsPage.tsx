@@ -7,7 +7,7 @@ import AccountFlagVotingSection from '../components/AccountFlagVotingSection.js'
 import AccountRatingHistorySection from '../components/AccountRatingHistorySection.js'
 import AccountRatingSection from '../components/AccountRatingSection.js'
 import AccountVoteHistorySection from '../components/AccountVoteHistorySection.js'
-import { getAccount, type AccountDetails } from '../services/accounts.js'
+import { getAccount, type AccountDetails, type AccountFlag } from '../services/accounts.js'
 import { getFlags, sortFlagsByCode, type PublicFlag } from '../services/flags.js'
 import { errorMessage } from '../utils/error_message.js'
 import styles from './AccountDetailsPage.module.css'
@@ -81,6 +81,19 @@ export default function AccountDetailsPage() {
     setHistoryRefreshToken((token) => token + 1)
   }
 
+  function handleFlagUpdated(updatedFlag: AccountFlag) {
+    setAccount((current) => {
+      if (!current) return current
+      return {
+        ...current,
+        flags: current.flags.map((flag) =>
+          flag.code === updatedFlag.code ? { ...flag, ...updatedFlag } : flag
+        ),
+      }
+    })
+    setHistoryRefreshToken((token) => token + 1)
+  }
+
   const associatedFlagCount =
     account?.flags.filter((flag) => flag.status === 'approved').length ?? 0
 
@@ -132,7 +145,7 @@ export default function AccountDetailsPage() {
               <AccountFlagVotingSection
                 account={account}
                 uid={uid}
-                onAccountUpdated={handleAccountUpdated}
+                onFlagUpdated={handleFlagUpdated}
               />
               <AccountVoteHistorySection refreshToken={historyRefreshToken} uid={uid} />
               <AccountRatingHistorySection refreshToken={historyRefreshToken} uid={uid} />
