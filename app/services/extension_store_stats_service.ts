@@ -54,7 +54,7 @@ async function fetchChromeCount() {
       'User-Agent': 'Mozilla/5.0 (compatible; BilibiliBlocker/1.0)',
     }
   )
-  const value = html.match(/\b([\d,]+)\s+users\b/i)?.[1]
+  const value = html.match(/\b([\d,]+)(?:\s|&nbsp;|<[^>]*>)+users\b/i)?.[1]
 
   return readCount(value === undefined ? undefined : Number(value.replaceAll(',', '')), 'Chrome')
 }
