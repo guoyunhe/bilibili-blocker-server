@@ -1,36 +1,19 @@
 import type { HttpContext } from '@adonisjs/core/http'
-import db from '@adonisjs/lucid/services/db'
 
 import Account from '#models/account'
-import AccountFlag, {
-  type AccountFlagStatus,
-  flagApprovalScoreThreshold,
-} from '#models/account_flag'
+import AccountFlag from '#models/account_flag'
 import Flag from '#models/flag'
-import AccountFlagVote, { voteValueForDirection } from '#models/account_flag_vote'
+import AccountFlagVote, {
+  voteDirectionForValue,
+  voteValueForDirection,
+  voteWeightForRole,
+} from '#models/account_flag_vote'
+import { resolveAccountFlagStatus } from '#services/account_flag_score_service'
 import AccountFlagVoteTransformer from '#transformers/account_flag_vote_transformer'
 import { accountUidParamsMessages, accountUidParamsValidator } from '#validators/account'
 import { accountFlagVoteValidator } from '#validators/account_flag_vote'
 
 const votesPerPage = 25
-
-async function resolveAccountFlagStatus(accountFlagId: number): Promise<AccountFlagStatus> {
-  const latestAdminVote = await AccountFlagVote.query()
-    .where('accountFlagId', accountFlagId)
-    .whereNot('vote', 0)
-    .whereHas('user', (userQuery) => userQuery.where('role', 'admin'))
-    .orderBy('updatedAt', 'desc')
-    .orderBy('id', 'desc')
-    .first()
-  if (latestAdminVote) return latestAdminVote.vote === 1 ? 'approved' : 'rejected'
-
-  const [row] = await db
-    .from('account_flag_votes')
-    .where('account_flag_id', accountFlagId)
-    .sum('vote as score')
-  const score = Number(row?.score ?? 0)
-  return score >= flagApprovalScoreThreshold ? 'approved' : null
-}
 
 export default class AccountFlagVotesController {
   async index({ params, request, response, serialize }: HttpContext) {
@@ -54,7 +37,7 @@ export default class AccountFlagVotesController {
     const paginator = await AccountFlagVote.query()
       .whereHas('accountFlag', (query) => query.where('accountId', account.id))
       .whereNot('vote', 0)
-      .preload('user', (query) => query.select('id', 'name'))
+      .preload('user', (query) => query.select('id', 'name', 'role'))
       .preload('accountFlag', (query) => {
         query.preload('flag', (flagQuery) => flagQuery.select('id', 'code', 'name'))
       })
@@ -109,12 +92,15 @@ export default class AccountFlagVotesController {
     const accountFlag = await AccountFlag.firstOrCreate({ accountId: account.id, flagId: flag.id })
 
     // create or update vote
-    const vote = voteValueForDirection(direction)
-    const accountFlagVote = await AccountFlagVote.firstOrNew({
-      userId: user.id,
-      accountFlagId: accountFlag.id,
-    })
-    accountFlagVote.vote = accountFlagVote.vote === vote ? 0 : vote
+    const vote = voteValueForDirection(direction, voteWeightForRole(user.role))
+    const accountFlagVote = await AccountFlagVote.firstOrNew(
+      {
+        userId: user.id,
+        accountFlagId: accountFlag.id,
+      },
+      { vote: 0 }
+    )
+    accountFlagVote.vote = voteDirectionForValue(accountFlagVote.vote) === direction ? 0 : vote
     await accountFlagVote.save()
 
     accountFlag.status = await resolveAccountFlagStatus(accountFlag.id)

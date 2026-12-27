@@ -11,6 +11,8 @@ export type AccountFlag = {
   status: FlagStatus
   upVotes: number
   downVotes: number
+  upScore: number
+  downScore: number
   score: number
 }
 

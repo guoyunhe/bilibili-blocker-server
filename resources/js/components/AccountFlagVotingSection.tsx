@@ -51,8 +51,8 @@ export default function AccountFlagVotingSection({
             规则标记投票
           </Title>
           <Text c="dimmed" mt={4} size="sm">
-            为该账号的每个标记投赞成票或反对票。每位用户对每个标记只能投一票，净得分达到 3
-            分及以上时认可。
+            为该账号的每个标记投赞成票或反对票。每位用户对每个标记只能投一票，普通用户每票 1
+            分，管理员每票 3 分；总积分达到 3 分及以上时认可，达到 -3 分及以下时否定。
           </Text>
         </div>
         {account.flags.length > 0 && (

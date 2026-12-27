@@ -1,8 +1,18 @@
 import type AccountFlagVote from '#models/account_flag_vote'
-import { voteDirectionForValue } from '#models/account_flag_vote'
+import {
+  voteDirectionForValue,
+  voteValueForDirection,
+  voteWeightForRole,
+} from '#models/account_flag_vote'
 import { BaseTransformer } from '@adonisjs/core/transformers'
 
 export default class AccountFlagVoteTransformer extends BaseTransformer<AccountFlagVote> {
+  private voteScore() {
+    const direction = voteDirectionForValue(this.resource.vote)
+    if (!direction) return 0
+    return voteValueForDirection(direction, voteWeightForRole(this.resource.user.role))
+  }
+
   toVote() {
     return {
       vote: voteDirectionForValue(this.resource.vote),
@@ -22,7 +32,7 @@ export default class AccountFlagVoteTransformer extends BaseTransformer<AccountF
       uid: this.resource.accountFlag.account.uid,
       flagCode: this.resource.accountFlag.flag.code,
       flagName: this.resource.accountFlag.flag.name,
-      vote: this.resource.vote,
+      vote: this.voteScore(),
       createdAt: this.resource.createdAt.toISO(),
       updatedAt: this.resource.updatedAt.toISO(),
     }
@@ -34,7 +44,7 @@ export default class AccountFlagVoteTransformer extends BaseTransformer<AccountF
       uid: this.resource.accountFlag.account.uid,
       flagCode: this.resource.accountFlag.flag.code,
       flagName: this.resource.accountFlag.flag.name,
-      vote: this.resource.vote,
+      vote: this.voteScore(),
       updatedAt: this.resource.updatedAt.toISO(),
     }
   }
@@ -46,7 +56,7 @@ export default class AccountFlagVoteTransformer extends BaseTransformer<AccountF
       userName: this.resource.user.name,
       flagCode: this.resource.accountFlag.flag.code,
       flagName: this.resource.accountFlag.flag.name,
-      vote: this.resource.vote,
+      vote: this.voteScore(),
       updatedAt: this.resource.updatedAt.toISO(),
     }
   }

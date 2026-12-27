@@ -37,6 +37,7 @@ export default class UsersController {
       AccountFlagVote.query()
         .where('userId', user.id)
         .whereNot('vote', 0)
+        .preload('user', (query) => query.select('id', 'role'))
         .preload('accountFlag', (query) => {
           query
             .preload('account', (accountQuery) => accountQuery.select('id', 'uid'))

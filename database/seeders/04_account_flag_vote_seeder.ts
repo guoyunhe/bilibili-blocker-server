@@ -6,11 +6,11 @@ import Flag from '#models/flag'
 import User from '#models/user'
 
 const seededVoteDefinitions = [
-  { userEmail: 'admin@example.com', flagCode: 'aislop', vote: 1 },
+  { userEmail: 'admin@example.com', flagCode: 'aislop', vote: 3 },
   { userEmail: 'user@example.com', flagCode: 'aislop', vote: 1 },
-  { userEmail: 'admin@example.com', flagCode: 'aivoice', vote: -1 },
+  { userEmail: 'admin@example.com', flagCode: 'aivoice', vote: -3 },
   { userEmail: 'user@example.com', flagCode: 'aivoice', vote: 1 },
-  { userEmail: 'admin@example.com', flagCode: 'spam', vote: -1 },
+  { userEmail: 'admin@example.com', flagCode: 'spam', vote: -3 },
   { userEmail: 'user@example.com', flagCode: 'spam', vote: -1 },
 ] as const
 

@@ -127,7 +127,7 @@ export default function FlagVoteCard({
         </div>
         <Group className={styles.flagVoteGroup} gap="xs">
           <Button
-            aria-label={`赞成 ${flag.name}，${flag.upVotes} 票`}
+            aria-label={`赞成 ${flag.name}，${flag.upScore} 积分`}
             aria-pressed={userVote === 'up'}
             color="bilibili"
             disabled={voteDisabled || loadingVote || votingDirection !== null}
@@ -137,10 +137,10 @@ export default function FlagVoteCard({
             variant={userVote === 'up' ? 'filled' : 'light'}
             onClick={() => void handleVote('up')}
           >
-            {flag.upVotes}
+            {flag.upScore}
           </Button>
           <Button
-            aria-label={`反对 ${flag.name}，${flag.downVotes} 票`}
+            aria-label={`反对 ${flag.name}，${flag.downScore} 积分`}
             aria-pressed={userVote === 'down'}
             color="bilibiliPink"
             disabled={voteDisabled || loadingVote || votingDirection !== null}
@@ -150,7 +150,7 @@ export default function FlagVoteCard({
             variant={userVote === 'down' ? 'filled' : 'light'}
             onClick={() => void handleVote('down')}
           >
-            {flag.downVotes}
+            {flag.downScore}
           </Button>
           <Text
             aria-label={`净得分 ${flag.score}`}

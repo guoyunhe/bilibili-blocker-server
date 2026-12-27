@@ -6,18 +6,25 @@ import AccountFlag from '#models/account_flag'
 import User from '#models/user'
 
 export type VoteDirection = 'up' | 'down'
-export type VoteValue = 1 | -1 | 0
+export type VoteValue = number
 
-export function voteValueForDirection(direction: VoteDirection): VoteValue {
-  return direction === 'up' ? 1 : -1
+export const adminVoteWeight = 3
+export const userVoteWeight = 1
+
+export function voteWeightForRole(role: string): number {
+  return role === 'admin' ? adminVoteWeight : userVoteWeight
 }
 
-export function voteDirectionForValue(value: number): VoteDirection | null {
-  if (value === 0) return null
-  if (value === 1) return 'up'
-  if (value === -1) return 'down'
+export function voteValueForDirection(
+  direction: VoteDirection,
+  weight: number = userVoteWeight
+): VoteValue {
+  return (direction === 'up' ? 1 : -1) * weight
+}
 
-  throw new Error(`Invalid account flag vote value: ${value}`)
+export function voteDirectionForValue(value: number | null | undefined): VoteDirection | null {
+  if (!value) return null
+  return value > 0 ? 'up' : 'down'
 }
 
 export default class AccountFlagVote extends AccountFlagVoteSchema {

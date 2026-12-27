@@ -399,10 +399,10 @@ export default function AdminPage() {
                             </Text>
                           </div>
                           <Badge
-                            color={vote.vote === 1 ? 'bilibili' : vote.vote === -1 ? 'red' : 'gray'}
+                            color={vote.vote > 0 ? 'bilibili' : vote.vote < 0 ? 'red' : 'gray'}
                             variant="light"
                           >
-                            {vote.vote === 1 ? '赞成' : vote.vote === -1 ? '反对' : '已撤销'}
+                            {vote.vote > 0 ? `+${vote.vote}` : vote.vote}
                           </Badge>
                         </Group>
                         <Group gap="lg">
@@ -475,10 +475,10 @@ export default function AdminPage() {
                         </Table.Td>
                         <Table.Td>
                           <Badge
-                            color={vote.vote === 1 ? 'bilibili' : vote.vote === -1 ? 'red' : 'gray'}
+                            color={vote.vote > 0 ? 'bilibili' : vote.vote < 0 ? 'red' : 'gray'}
                             variant="light"
                           >
-                            {vote.vote === 1 ? '赞成' : vote.vote === -1 ? '反对' : '已撤销'}
+                            {vote.vote > 0 ? `+${vote.vote}` : vote.vote}
                           </Badge>
                         </Table.Td>
                         <Table.Td>{formatDate(vote.updatedAt)}</Table.Td>
