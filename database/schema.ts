@@ -8,7 +8,7 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class AccountSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'rating', 'uid', 'updatedAt'] as const
+  static $columns = ['createdAt', 'id', 'rating', 'uid', 'updatedAt', 'username'] as const
   $columns = AccountSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -20,6 +20,8 @@ export class AccountSchema extends BaseModel {
   declare uid: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime
+  @column()
+  declare username: string | null
 }
 
 export class AccountsFlagSchema extends BaseModel {

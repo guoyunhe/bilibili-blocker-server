@@ -62,6 +62,7 @@ export default class AccountTransformer extends BaseTransformer<Account> {
 
     return {
       uid,
+      username: account.username ?? null,
       rating: account.rating ?? null,
       ratingCount: account.ratingCount,
       flags: accountFlags.map(({ id, flag }) => {

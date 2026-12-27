@@ -18,6 +18,7 @@ export type AccountFlag = {
 
 export type AccountDetails = {
   uid: string
+  username: string | null
   rating: number | null
   ratingCount: number
   flags: AccountFlag[]

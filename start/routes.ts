@@ -9,6 +9,7 @@
 
 import { middleware } from '#start/kernel'
 import { appUrl } from '#config/app'
+import { updateAccountUsername } from '#services/account_username_service'
 import router from '@adonisjs/core/services/router'
 import { controllers } from '#generated/controllers'
 
@@ -91,10 +92,16 @@ router.get('/sitemap.xml', ({ response }) => {
 `
 })
 
-router.on('*').setHandler(({ request, view }) => {
+router.on('*').setHandler(async ({ request, view }) => {
   const currentUrl = new URL(request.url(), appUrl)
   const pathname = currentUrl.pathname
   const accountMatch = pathname.match(/^\/accounts\/(\d+)\/?$/)
+  if (accountMatch) {
+    const username = request.input('username')
+    if (typeof username === 'string') {
+      await updateAccountUsername(accountMatch[1], username)
+    }
+  }
   const isHomepage = pathname === '/'
   const isIndexable = isHomepage || accountMatch !== null
   const title = accountMatch
