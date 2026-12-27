@@ -5,7 +5,7 @@ Bilibili Blocker 的服务端项目，提供账户认证 API、按 UID 查询账
 ## 功能
 
 - 无需登录即可按 UID 查询账号与屏蔽规则；登录、注册入口位于页面顶栏
-- 登录用户可对账号的任意已定义 flag 进行 up/down vote，详情页展示票数及关联状态
+- 登录用户可对账号的任意已定义 flag 进行 up/down vote，详情页展示票数及关联状态；普通用户投票净得分达到 3 分及以上时自动认可
 - 登录用户可为账号打 0-100 分，账号评分取所有评分的四舍五入平均值，并以 0-5 星（支持半星）展示
 - 提供 Chrome、Firefox 和 Edge 浏览器插件商店下载链接
 - JSON API：注册、登录、获取当前用户、退出登录、列出可用 flag 和按 UID 查询账号
@@ -97,7 +97,7 @@ API 前缀为 `/api`。除健康检查和注销外，接口响应数据包装在
 | `GET`    | `/api/accounts/:uid/votes`             | 否   | 分页查询账号收到的投票历史（不含已撤销投票），使用 `page` 指定页码                                                          |
 | `GET`    | `/api/accounts/:uid/ratings`           | 否   | 分页查询账号收到的评分历史，使用 `page` 指定页码                                                                            |
 | `GET`    | `/api/accounts/:uid/flags/:code/votes` | 是   | 获取当前用户对账号/flag 的投票；没有记录时返回 `null`                                                                       |
-| `POST`   | `/api/accounts/:uid/flags/:code/votes` | 是   | 提交 `{"direction":"up"}` 或 `{"direction":"down"}`；每位用户对每个账号/flag 只有一票，管理员投票会直接将状态设为认可或否定 |
+| `POST`   | `/api/accounts/:uid/flags/:code/votes` | 是   | 提交 `{"direction":"up"}` 或 `{"direction":"down"}`；每位用户对每个账号/flag 只有一票，普通用户投票净得分达到 3 分及以上才认可，管理员投票会直接将状态设为认可或否定 |
 | `GET`    | `/api/accounts/:uid/rating`            | 是   | 获取当前用户对账号的评分；尚未评分时返回 `null`                                                                             |
 | `POST`   | `/api/accounts/:uid/rating`            | 是   | 提交 `{"rating":80}`（0-100 的整数）；每位用户对每个账号只能评一次分，重复提交会覆盖自己的评分                              |
 | `DELETE` | `/api/accounts/:uid/rating`            | 是   | 清除当前用户对该账号的评分                                                                                                  |

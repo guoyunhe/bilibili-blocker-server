@@ -8,6 +8,8 @@ import Flag from '#models/flag'
 
 export type AccountFlagStatus = 'approved' | 'rejected' | null
 
+export const flagApprovalScoreThreshold = 3
+
 export default class AccountFlag extends AccountsFlagSchema {
   static table = 'accounts_flags'
 

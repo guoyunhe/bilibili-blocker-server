@@ -92,7 +92,7 @@ export default function FlagVoteCard({
       const updatedFlag = updatedAccount.flags.find((item) => item.code === flag.code)
       if (updatedFlag) onFlagUpdated(updatedFlag)
       setUserVote(userVote)
-      if (direction === 'up') {
+      if (direction === 'up' && updatedFlag?.status === 'approved') {
         sendAddRuleUidsMessage(flag.code, [uid])
       }
     } catch (reason) {
