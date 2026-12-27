@@ -17,7 +17,7 @@ export default class AdminVotesController {
       .preload('user', (query) => query.select('id', 'name', 'email', 'role'))
       .preload('accountFlag', (query) => {
         query
-          .preload('account', (accountQuery) => accountQuery.select('id', 'uid'))
+          .preload('account', (accountQuery) => accountQuery.select('id', 'uid', 'username'))
           .preload('flag', (flagQuery) => flagQuery.select('id', 'code', 'name'))
       })
       .orderBy('updatedAt', 'desc')

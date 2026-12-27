@@ -30,6 +30,7 @@ export default class AccountFlagVoteTransformer extends BaseTransformer<AccountF
       userName: this.resource.user.name,
       userEmail: this.resource.user.email,
       uid: this.resource.accountFlag.account.uid,
+      username: this.resource.accountFlag.account.username ?? null,
       flagCode: this.resource.accountFlag.flag.code,
       flagName: this.resource.accountFlag.flag.name,
       vote: this.voteScore(),
@@ -42,6 +43,7 @@ export default class AccountFlagVoteTransformer extends BaseTransformer<AccountF
     return {
       id: this.resource.id,
       uid: this.resource.accountFlag.account.uid,
+      username: this.resource.accountFlag.account.username ?? null,
       flagCode: this.resource.accountFlag.flag.code,
       flagName: this.resource.accountFlag.flag.name,
       vote: this.voteScore(),

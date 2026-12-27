@@ -126,7 +126,7 @@ export default function UserProfilePage() {
                   <Table highlightOnHover miw={560} striped>
                     <Table.Thead>
                       <Table.Tr>
-                        <Table.Th>账号 UID</Table.Th>
+                        <Table.Th>账号</Table.Th>
                         <Table.Th>评分</Table.Th>
                         <Table.Th>最后变更</Table.Th>
                       </Table.Tr>
@@ -136,8 +136,13 @@ export default function UserProfilePage() {
                         <Table.Tr key={rating.id}>
                           <Table.Td>
                             <Anchor component={Link} href={`/accounts/${rating.uid}`}>
-                              {rating.uid}
+                              {rating.username ?? rating.uid}
                             </Anchor>
+                            {rating.username && (
+                              <Text c="dimmed" size="xs">
+                                UID {rating.uid}
+                              </Text>
+                            )}
                           </Table.Td>
                           <Table.Td>
                             <Group gap="xs" wrap="nowrap">
@@ -193,7 +198,7 @@ export default function UserProfilePage() {
                   <Table highlightOnHover miw={680} striped>
                     <Table.Thead>
                       <Table.Tr>
-                        <Table.Th>账号 UID</Table.Th>
+                        <Table.Th>账号</Table.Th>
                         <Table.Th>标记</Table.Th>
                         <Table.Th>投票</Table.Th>
                         <Table.Th>最后变更</Table.Th>
@@ -204,8 +209,13 @@ export default function UserProfilePage() {
                         <Table.Tr key={vote.id}>
                           <Table.Td>
                             <Anchor component={Link} href={`/accounts/${vote.uid}`}>
-                              {vote.uid}
+                              {vote.username ?? vote.uid}
                             </Anchor>
+                            {vote.username && (
+                              <Text c="dimmed" size="xs">
+                                UID {vote.uid}
+                              </Text>
+                            )}
                           </Table.Td>
                           <Table.Td>
                             <Text fw={600}>{vote.flagName}</Text>

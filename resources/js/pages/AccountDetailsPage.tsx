@@ -108,9 +108,16 @@ export default function AccountDetailsPage() {
               账号详情
             </Text>
             <Group align="center" justify="space-between" wrap="wrap">
-              <Title order={1} size="h2">
-                UID {uid}
-              </Title>
+              <Group align="baseline" gap="sm" wrap="wrap">
+                <Title order={1} size="h2">
+                  {account?.username ?? `UID ${uid}`}
+                </Title>
+                {account?.username && (
+                  <Text c="dimmed" size="sm">
+                    UID {uid}
+                  </Text>
+                )}
+              </Group>
               <Anchor
                 href={`https://space.bilibili.com/${uid}`}
                 rel="noopener noreferrer"

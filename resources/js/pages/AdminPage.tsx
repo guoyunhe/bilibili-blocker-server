@@ -419,11 +419,16 @@ export default function AdminPage() {
                           </div>
                           <div>
                             <Text c="dimmed" size="xs">
-                              账号 UID
+                              账号
                             </Text>
                             <Anchor href={`/accounts/${vote.uid}`} size="sm">
-                              {vote.uid}
+                              {vote.username ?? vote.uid}
                             </Anchor>
+                            {vote.username && (
+                              <Text c="dimmed" size="xs">
+                                UID {vote.uid}
+                              </Text>
+                            )}
                           </div>
                         </Group>
                         <Text c="dimmed" size="xs">
@@ -445,7 +450,7 @@ export default function AdminPage() {
                   <Table.Thead>
                     <Table.Tr>
                       <Table.Th>投票用户</Table.Th>
-                      <Table.Th>账号 UID</Table.Th>
+                      <Table.Th>账号</Table.Th>
                       <Table.Th>标记</Table.Th>
                       <Table.Th>投票</Table.Th>
                       <Table.Th>最后变更</Table.Th>
@@ -464,8 +469,13 @@ export default function AdminPage() {
                         </Table.Td>
                         <Table.Td>
                           <Anchor component={Link} href={`/accounts/${vote.uid}`}>
-                            {vote.uid}
+                            {vote.username ?? vote.uid}
                           </Anchor>
+                          {vote.username && (
+                            <Text c="dimmed" size="xs">
+                              UID {vote.uid}
+                            </Text>
+                          )}
                         </Table.Td>
                         <Table.Td>
                           <Text fw={600}>{vote.flagName}</Text>
