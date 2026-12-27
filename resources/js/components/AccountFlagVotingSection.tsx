@@ -1,4 +1,5 @@
-import { Alert, Anchor, Grid, Text, Title } from '@mantine/core'
+import { Alert, Anchor, Grid, Group, Text, TextInput, Title } from '@mantine/core'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react/MagnifyingGlass'
 import { WarningCircleIcon } from '@phosphor-icons/react/WarningCircle'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useSearch } from 'wouter'
@@ -23,22 +24,48 @@ export default function AccountFlagVotingSection({
   const search = useSearch()
   const { authReady, user } = useAuth()
   const [voteError, setVoteError] = useState('')
+  const [query, setQuery] = useState('')
   const returnTo = createReturnPath(pathname, search, window.location.hash)
 
   useEffect(() => {
     setVoteError('')
   }, [authReady, uid, user?.id])
 
+  const normalizedQuery = query.trim().toLowerCase()
+  const sortedFlags = [...account.flags].sort(
+    (left, right) => right.score - left.score || left.code.localeCompare(right.code)
+  )
+  const visibleFlags = normalizedQuery
+    ? sortedFlags.filter(
+        (flag) =>
+          flag.code.toLowerCase().includes(normalizedQuery) ||
+          flag.name.toLowerCase().includes(normalizedQuery)
+      )
+    : sortedFlags
+
   return (
     <>
-      <div>
-        <Title order={3} size="h4">
-          规则标记投票
-        </Title>
-        <Text c="dimmed" mt={4} size="sm">
-          为该账号的每个标记投赞成票或反对票。每位用户对每个标记只能投一票，净得分达到 3 分及以上时认可。
-        </Text>
-      </div>
+      <Group align="flex-end" gap="md" justify="space-between" wrap="wrap">
+        <div>
+          <Title order={3} size="h4">
+            规则标记投票
+          </Title>
+          <Text c="dimmed" mt={4} size="sm">
+            为该账号的每个标记投赞成票或反对票。每位用户对每个标记只能投一票，净得分达到 3
+            分及以上时认可。
+          </Text>
+        </div>
+        {account.flags.length > 0 && (
+          <TextInput
+            aria-label="搜索规则标记"
+            leftSection={<MagnifyingGlassIcon size={18} />}
+            placeholder="搜索"
+            value={query}
+            w={{ base: '100%', sm: 260 }}
+            onChange={(event) => setQuery(event.currentTarget.value)}
+          />
+        )}
+      </Group>
       {authReady && !user && (
         <Text c="dimmed" size="sm">
           <Anchor
@@ -73,9 +100,13 @@ export default function AccountFlagVotingSection({
           {voteError}
         </Alert>
       )}
-      {account.flags.length > 0 ? (
+      {account.flags.length === 0 ? (
+        <Text c="dimmed">尚未定义任何标记。</Text>
+      ) : visibleFlags.length === 0 ? (
+        <Text c="dimmed">未找到匹配的标记。</Text>
+      ) : (
         <Grid gap="sm">
-          {account.flags.map((flag) => (
+          {visibleFlags.map((flag) => (
             <Grid.Col key={flag.code} span={{ base: 12, sm: 6, md: 4, lg: 3 }}>
               <FlagVoteCard
                 flag={flag}
@@ -86,8 +117,6 @@ export default function AccountFlagVotingSection({
             </Grid.Col>
           ))}
         </Grid>
-      ) : (
-        <Text c="dimmed">尚未定义任何标记。</Text>
       )}
     </>
   )
