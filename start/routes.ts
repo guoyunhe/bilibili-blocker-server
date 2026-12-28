@@ -9,7 +9,7 @@
 
 import { middleware } from '#start/kernel'
 import { appUrl } from '#config/app'
-import { updateAccountUsername } from '#services/account_username_service'
+import { updateAccountProfile } from '#services/account_profile_service'
 import router from '@adonisjs/core/services/router'
 import { controllers } from '#generated/controllers'
 
@@ -98,9 +98,10 @@ router.on('*').setHandler(async ({ request, view }) => {
   const accountMatch = pathname.match(/^\/accounts\/(\d+)\/?$/)
   if (accountMatch) {
     const username = request.input('username')
-    if (typeof username === 'string') {
-      await updateAccountUsername(accountMatch[1], username)
-    }
+    await updateAccountProfile(accountMatch[1], {
+      username: typeof username === 'string' ? username : undefined,
+      level: request.input('level'),
+    })
   }
   const isHomepage = pathname === '/'
   const isIndexable = isHomepage || accountMatch !== null

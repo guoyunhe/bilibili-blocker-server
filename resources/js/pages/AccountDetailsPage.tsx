@@ -108,10 +108,15 @@ export default function AccountDetailsPage() {
               账号详情
             </Text>
             <Group align="center" justify="space-between" wrap="wrap">
-              <Group align="baseline" gap="sm" wrap="wrap">
+              <Group align="center" gap="sm" wrap="wrap">
                 <Title order={1} size="h2">
                   {account?.username ?? `UID ${uid}`}
                 </Title>
+                {account?.level != null && (
+                  <Badge color="bilibili" variant="light">
+                    Lv{account.level}
+                  </Badge>
+                )}
                 {account?.username && (
                   <Text c="dimmed" size="sm">
                     UID {uid}

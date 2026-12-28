@@ -21,6 +21,7 @@ import { WarningCircleIcon } from '@phosphor-icons/react/WarningCircle'
 import { useEffect, useState } from 'react'
 import { Link } from 'wouter'
 
+import AccountIdentity from '../components/AccountIdentity.js'
 import { useAuth } from '../contexts/AuthContext.js'
 import AdminFlagsSection from './AdminFlagsSection.js'
 import {
@@ -421,14 +422,11 @@ export default function AdminPage() {
                             <Text c="dimmed" size="xs">
                               账号
                             </Text>
-                            <Anchor href={`/accounts/${vote.uid}`} size="sm">
-                              {vote.username ?? vote.uid}
-                            </Anchor>
-                            {vote.username && (
-                              <Text c="dimmed" size="xs">
-                                UID {vote.uid}
-                              </Text>
-                            )}
+                            <AccountIdentity
+                              level={vote.level}
+                              uid={vote.uid}
+                              username={vote.username}
+                            />
                           </div>
                         </Group>
                         <Text c="dimmed" size="xs">
@@ -468,14 +466,11 @@ export default function AdminPage() {
                           </Text>
                         </Table.Td>
                         <Table.Td>
-                          <Anchor component={Link} href={`/accounts/${vote.uid}`}>
-                            {vote.username ?? vote.uid}
-                          </Anchor>
-                          {vote.username && (
-                            <Text c="dimmed" size="xs">
-                              UID {vote.uid}
-                            </Text>
-                          )}
+                          <AccountIdentity
+                            level={vote.level}
+                            uid={vote.uid}
+                            username={vote.username}
+                          />
                         </Table.Td>
                         <Table.Td>
                           <Text fw={600}>{vote.flagName}</Text>

@@ -1,6 +1,5 @@
 import {
   Alert,
-  Anchor,
   Badge,
   Container,
   Group,
@@ -15,8 +14,9 @@ import {
 } from '@mantine/core'
 import { WarningCircleIcon } from '@phosphor-icons/react/WarningCircle'
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'wouter'
+import { useParams } from 'wouter'
 
+import AccountIdentity from '../components/AccountIdentity.js'
 import {
   getUserProfile,
   type PublicUserProfile,
@@ -135,14 +135,11 @@ export default function UserProfilePage() {
                       {ratings.map((rating) => (
                         <Table.Tr key={rating.id}>
                           <Table.Td>
-                            <Anchor component={Link} href={`/accounts/${rating.uid}`}>
-                              {rating.username ?? rating.uid}
-                            </Anchor>
-                            {rating.username && (
-                              <Text c="dimmed" size="xs">
-                                UID {rating.uid}
-                              </Text>
-                            )}
+                            <AccountIdentity
+                              level={rating.level}
+                              uid={rating.uid}
+                              username={rating.username}
+                            />
                           </Table.Td>
                           <Table.Td>
                             <Group gap="xs" wrap="nowrap">
@@ -208,14 +205,11 @@ export default function UserProfilePage() {
                       {votes.map((vote) => (
                         <Table.Tr key={vote.id}>
                           <Table.Td>
-                            <Anchor component={Link} href={`/accounts/${vote.uid}`}>
-                              {vote.username ?? vote.uid}
-                            </Anchor>
-                            {vote.username && (
-                              <Text c="dimmed" size="xs">
-                                UID {vote.uid}
-                              </Text>
-                            )}
+                            <AccountIdentity
+                              level={vote.level}
+                              uid={vote.uid}
+                              username={vote.username}
+                            />
                           </Table.Td>
                           <Table.Td>
                             <Text fw={600}>{vote.flagName}</Text>

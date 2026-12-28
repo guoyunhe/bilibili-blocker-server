@@ -5,7 +5,7 @@ Bilibili Blocker 的服务端项目，提供账户认证 API、按 UID 查询账
 ## 功能
 
 - 无需登录即可按 UID 查询账号与屏蔽规则；登录、注册入口位于页面顶栏
-- 账号页面支持 `username` 查询参数，访问时自动更新账号用户名
+- 账号页面支持 `username` 和 `level`（0-6）查询参数，访问时自动更新账号用户名和等级；账号详情页和列表以 `Lv1` 格式展示等级
 - 登录用户可对账号的任意已定义 flag 进行 up/down vote，详情页展示票数及关联状态；普通用户每票 1 分，管理员每票 3 分；总积分达到 3 分及以上时认可，达到 -3 分及以下时否定
 - 登录用户可为账号打 0-100 分，账号评分取所有评分的四舍五入平均值，并以 0-5 星（支持半星）展示
 - 提供 Chrome、Firefox 和 Edge 浏览器插件商店下载链接
@@ -92,22 +92,22 @@ Seeder 只会在 development/test 环境创建以下演示账户，不要在真�
 
 API 前缀为 `/api`。除健康检查和注销外，接口响应数据包装在 `data` 字段中。
 
-| 方法     | 路径                                   | 认证 | 说明                                                                                                                        |
-| -------- | -------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------- |
-| `GET`    | `/api/`                                | 否   | API 健康检查                                                                                                                |
-| `GET`    | `/api/flags`                           | 否   | 列出所有可用 flag，包含 `code`、`name` 和 `description`                                                                     |
-| `GET`    | `/api/accounts/:uid`                   | 否   | 查询 UID 的公开评分及已关联 flag 的状态和投票数；未记录的 UID 也可查看；传入 `username` 时同步更新账号用户名               |
-| `GET`    | `/api/accounts/:uid/votes`             | 否   | 分页查询账号收到的投票历史（不含已撤销投票），使用 `page` 指定页码                                                          |
-| `GET`    | `/api/accounts/:uid/ratings`           | 否   | 分页查询账号收到的评分历史，使用 `page` 指定页码                                                                            |
-| `GET`    | `/api/accounts/:uid/flags/:code/votes` | 是   | 获取当前用户对账号/flag 的投票；没有记录时返回 `null`                                                                       |
+| 方法     | 路径                                   | 认证 | 说明                                                                                                                                                                           |
+| -------- | -------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET`    | `/api/`                                | 否   | API 健康检查                                                                                                                                                                   |
+| `GET`    | `/api/flags`                           | 否   | 列出所有可用 flag，包含 `code`、`name` 和 `description`                                                                                                                        |
+| `GET`    | `/api/accounts/:uid`                   | 否   | 查询 UID 的公开等级、评分及已关联 flag 的状态和投票数；未记录的 UID 也可查看；传入 `username` 或 `level`（0-6）时同步更新账号信息                                              |
+| `GET`    | `/api/accounts/:uid/votes`             | 否   | 分页查询账号收到的投票历史（不含已撤销投票），使用 `page` 指定页码                                                                                                             |
+| `GET`    | `/api/accounts/:uid/ratings`           | 否   | 分页查询账号收到的评分历史，使用 `page` 指定页码                                                                                                                               |
+| `GET`    | `/api/accounts/:uid/flags/:code/votes` | 是   | 获取当前用户对账号/flag 的投票；没有记录时返回 `null`                                                                                                                          |
 | `POST`   | `/api/accounts/:uid/flags/:code/votes` | 是   | 提交 `{"direction":"up"}` 或 `{"direction":"down"}`；每位用户对每个账号/flag 只有一票，普通用户每票 1 分，管理员每票 3 分；总积分达到 3 分及以上时认可，达到 -3 分及以下时否定 |
-| `GET`    | `/api/accounts/:uid/rating`            | 是   | 获取当前用户对账号的评分；尚未评分时返回 `null`                                                                             |
-| `POST`   | `/api/accounts/:uid/rating`            | 是   | 提交 `{"rating":80}`（0-100 的整数）；每位用户对每个账号只能评一次分，重复提交会覆盖自己的评分                              |
-| `DELETE` | `/api/accounts/:uid/rating`            | 是   | 清除当前用户对该账号的评分                                                                                                  |
-| `POST`   | `/api/auth/register`                   | 否   | 注册账户，提交 `name`、`email`、`password`、`passwordConfirmation`                                                          |
-| `POST`   | `/api/auth/login`                      | 否   | 登录并获取 Bearer token                                                                                                     |
-| `GET`    | `/api/auth/user`                       | 是   | 获取当前用户                                                                                                                |
-| `POST`   | `/api/auth/logout`                     | 是   | 注销当前 token                                                                                                              |
+| `GET`    | `/api/accounts/:uid/rating`            | 是   | 获取当前用户对账号的评分；尚未评分时返回 `null`                                                                                                                                |
+| `POST`   | `/api/accounts/:uid/rating`            | 是   | 提交 `{"rating":80}`（0-100 的整数）；每位用户对每个账号只能评一次分，重复提交会覆盖自己的评分                                                                                 |
+| `DELETE` | `/api/accounts/:uid/rating`            | 是   | 清除当前用户对该账号的评分                                                                                                                                                     |
+| `POST`   | `/api/auth/register`                   | 否   | 注册账户，提交 `name`、`email`、`password`、`passwordConfirmation`                                                                                                             |
+| `POST`   | `/api/auth/login`                      | 否   | 登录并获取 Bearer token                                                                                                                                                        |
+| `GET`    | `/api/auth/user`                       | 是   | 获取当前用户                                                                                                                                                                   |
+| `POST`   | `/api/auth/logout`                     | 是   | 注销当前 token                                                                                                                                                                 |
 
 认证接口需要在请求头中发送 `Authorization: Bearer <token>`。管理员路由可组合使用 `auth` 和 `admin` 中间件；修改用户角色的命令示例：
 
