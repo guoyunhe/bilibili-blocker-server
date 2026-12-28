@@ -7,6 +7,7 @@ import AccountFlagVotingSection from '../components/AccountFlagVotingSection.js'
 import AccountRatingHistorySection from '../components/AccountRatingHistorySection.js'
 import AccountRatingSection from '../components/AccountRatingSection.js'
 import AccountVoteHistorySection from '../components/AccountVoteHistorySection.js'
+import LevelIcon from '../components/LevelIcon.js'
 import { getAccount, type AccountDetails, type AccountFlag } from '../services/accounts.js'
 import { getFlags, sortFlagsByCode, type PublicFlag } from '../services/flags.js'
 import { errorMessage } from '../utils/error_message.js'
@@ -112,11 +113,7 @@ export default function AccountDetailsPage() {
                 <Title order={1} size="h2">
                   {account?.username ?? `UID ${uid}`}
                 </Title>
-                {account?.level != null && (
-                  <Badge color="bilibili" variant="light">
-                    Lv{account.level}
-                  </Badge>
-                )}
+                {account?.level != null && <LevelIcon level={account.level} />}
                 {account?.username && (
                   <Text c="dimmed" size="sm">
                     UID {uid}

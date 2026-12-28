@@ -1,5 +1,7 @@
-import { Anchor, Badge, Group, Text } from '@mantine/core'
+import { Anchor, Group, Text } from '@mantine/core'
 import { Link } from 'wouter'
+
+import LevelIcon from './LevelIcon.js'
 
 type AccountIdentityProps = {
   uid: string
@@ -14,11 +16,7 @@ export default function AccountIdentity({ uid, username, level }: AccountIdentit
         <Anchor component={Link} href={`/accounts/${uid}`}>
           {username ?? uid}
         </Anchor>
-        {level !== null && (
-          <Badge color="bilibili" size="xs" variant="light">
-            Lv{level}
-          </Badge>
-        )}
+        {level !== null && <LevelIcon level={level} />}
       </Group>
       {username && (
         <Text c="dimmed" size="xs">
