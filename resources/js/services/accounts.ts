@@ -172,7 +172,8 @@ export async function rateAccount(uid: string, rating: number) {
     body: JSON.stringify({ rating }),
   })
 
-  return readResponse<AccountDetails>(response, '提交评分失败，请稍后重试')
+  await readResponse<{ rating: number }>(response, '提交评分失败，请稍后重试')
+  return getAccount(uid)
 }
 
 export async function clearAccountRating(uid: string) {
@@ -184,5 +185,6 @@ export async function clearAccountRating(uid: string) {
     },
   })
 
-  return readResponse<AccountDetails>(response, '清除评分失败，请稍后重试')
+  await readResponse<{ rating: null }>(response, '清除评分失败，请稍后重试')
+  return getAccount(uid)
 }
