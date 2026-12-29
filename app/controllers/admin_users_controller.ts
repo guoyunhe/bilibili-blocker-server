@@ -2,7 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 
 import User from '#models/user'
-import { recalculateAccountRating } from '#models/account_rating'
+import { recalculateAccountRating } from '#services/account_rating_service'
 import { recalculateAccountFlags } from '#services/account_flag_score_service'
 import UserTransformer from '#transformers/user_transformer'
 

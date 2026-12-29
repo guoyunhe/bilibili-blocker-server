@@ -2,7 +2,7 @@ import { BaseSeeder } from '@adonisjs/lucid/seeders'
 import db from '@adonisjs/lucid/services/db'
 
 import Account from '#models/account'
-import { recalculateAccountRating } from '#models/account_rating'
+import { recalculateAccountRating } from '#services/account_rating_service'
 import User from '#models/user'
 
 const seededRatingDefinitions = [
