@@ -30,12 +30,7 @@ export default class SyncAccountProfile extends Job<SyncAccountProfilePayload> {
   }
 
   async execute() {
-    const accounts = await Account.query()
-      .where((query) => {
-        query.whereNull('username').orWhereNull('level')
-      })
-      .orderBy('updatedAt', 'desc')
-      .limit(batchSize)
+    const accounts = await Account.query().whereNull('level').limit(batchSize)
 
     if (accounts.length === 0) return
 
