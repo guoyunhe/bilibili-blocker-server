@@ -136,6 +136,7 @@ export default function AdminVotesPage() {
                             账号
                           </Text>
                           <AccountIdentity
+                            follower={vote.follower}
                             level={vote.level}
                             uid={vote.uid}
                             username={vote.username}
@@ -185,6 +186,7 @@ export default function AdminVotesPage() {
                       </Table.Td>
                       <Table.Td>
                         <AccountIdentity
+                          follower={vote.follower}
                           level={vote.level}
                           uid={vote.uid}
                           username={vote.username}

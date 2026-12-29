@@ -39,6 +39,7 @@ export type RecentVote = {
   uid: string
   username: string | null
   level: number | null
+  follower: number | null
   flagCode: string
   flagName: string
   vote: number

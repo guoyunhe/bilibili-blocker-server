@@ -118,6 +118,11 @@ export default function AccountDetailsPage() {
                     UID {uid}
                   </Text>
                 )}
+                {account?.follower != null && (
+                  <Text c="dimmed" size="sm">
+                    粉丝 {account.follower.toLocaleString()}
+                  </Text>
+                )}
               </Group>
               <Anchor
                 href={`https://space.bilibili.com/${uid}`}

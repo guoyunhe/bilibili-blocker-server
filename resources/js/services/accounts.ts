@@ -21,6 +21,7 @@ export type AccountDetails = {
   uid: string
   username: string | null
   level: number | null
+  follower: number | null
   rating: number | null
   ratingCount: number
   flags: AccountFlag[]

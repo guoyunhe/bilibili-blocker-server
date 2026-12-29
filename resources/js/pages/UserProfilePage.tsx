@@ -136,6 +136,7 @@ export default function UserProfilePage() {
                         <Table.Tr key={rating.id}>
                           <Table.Td>
                             <AccountIdentity
+                              follower={rating.follower}
                               level={rating.level}
                               uid={rating.uid}
                               username={rating.username}
@@ -206,6 +207,7 @@ export default function UserProfilePage() {
                         <Table.Tr key={vote.id}>
                           <Table.Td>
                             <AccountIdentity
+                              follower={vote.follower}
                               level={vote.level}
                               uid={vote.uid}
                               username={vote.username}

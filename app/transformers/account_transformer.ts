@@ -9,6 +9,7 @@ export default class AccountTransformer extends BaseTransformer<Account> {
       uid: account.uid,
       username: account.username ?? null,
       level: account.level ?? null,
+      follower: account.follower ?? null,
       rating: account.rating ?? null,
       ratingCount: account.ratingCount,
       flags: AccountFlagTransformer.transform(account.accountFlags ?? []),

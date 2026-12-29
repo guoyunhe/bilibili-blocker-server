@@ -11,6 +11,7 @@ export type PublicUserVote = {
   uid: string
   username: string | null
   level: number | null
+  follower: number | null
   flagCode: string
   flagName: string
   vote: number
@@ -22,6 +23,7 @@ export type PublicUserRating = {
   uid: string
   username: string | null
   level: number | null
+  follower: number | null
   rating: number
   updatedAt: string
 }

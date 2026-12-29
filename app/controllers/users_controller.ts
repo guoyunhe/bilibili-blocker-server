@@ -41,7 +41,7 @@ export default class UsersController {
         .preload('accountFlag', (query) => {
           query
             .preload('account', (accountQuery) =>
-              accountQuery.select('id', 'uid', 'username', 'level')
+              accountQuery.select('id', 'uid', 'username', 'level', 'follower')
             )
             .preload('flag', (flagQuery) => flagQuery.select('id', 'code', 'name'))
         })
@@ -49,7 +49,7 @@ export default class UsersController {
         .paginate(page, votesPerPage),
       AccountRating.query()
         .where('userId', user.id)
-        .preload('account', (query) => query.select('id', 'uid', 'username', 'level'))
+        .preload('account', (query) => query.select('id', 'uid', 'username', 'level', 'follower'))
         .orderBy('updatedAt', 'desc')
         .paginate(ratingPage, ratingsPerPage),
     ])
@@ -63,6 +63,7 @@ export default class UsersController {
         uid: rating.account.uid,
         username: rating.account.username ?? null,
         level: rating.account.level ?? null,
+        follower: rating.account.follower ?? null,
         rating: rating.rating,
         updatedAt: rating.updatedAt.toISO(),
       })),
