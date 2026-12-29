@@ -144,6 +144,36 @@ const routes = {
     tokens: [{"old":"/api/admin/flags/:id","type":0,"val":"api","end":""},{"old":"/api/admin/flags/:id","type":0,"val":"admin","end":""},{"old":"/api/admin/flags/:id","type":0,"val":"flags","end":""},{"old":"/api/admin/flags/:id","type":1,"val":"id","end":""}],
     types: placeholder as Registry['admin.flags.destroy']['types'],
   },
+  'admin.flag_groups.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/admin/flag-groups',
+    tokens: [{"old":"/api/admin/flag-groups","type":0,"val":"api","end":""},{"old":"/api/admin/flag-groups","type":0,"val":"admin","end":""},{"old":"/api/admin/flag-groups","type":0,"val":"flag-groups","end":""}],
+    types: placeholder as Registry['admin.flag_groups.index']['types'],
+  },
+  'admin.flag_groups.store': {
+    methods: ["POST"],
+    pattern: '/api/admin/flag-groups',
+    tokens: [{"old":"/api/admin/flag-groups","type":0,"val":"api","end":""},{"old":"/api/admin/flag-groups","type":0,"val":"admin","end":""},{"old":"/api/admin/flag-groups","type":0,"val":"flag-groups","end":""}],
+    types: placeholder as Registry['admin.flag_groups.store']['types'],
+  },
+  'admin.flag_groups.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/admin/flag-groups/:id',
+    tokens: [{"old":"/api/admin/flag-groups/:id","type":0,"val":"api","end":""},{"old":"/api/admin/flag-groups/:id","type":0,"val":"admin","end":""},{"old":"/api/admin/flag-groups/:id","type":0,"val":"flag-groups","end":""},{"old":"/api/admin/flag-groups/:id","type":1,"val":"id","end":""}],
+    types: placeholder as Registry['admin.flag_groups.show']['types'],
+  },
+  'admin.flag_groups.update': {
+    methods: ["PUT","PATCH"],
+    pattern: '/api/admin/flag-groups/:id',
+    tokens: [{"old":"/api/admin/flag-groups/:id","type":0,"val":"api","end":""},{"old":"/api/admin/flag-groups/:id","type":0,"val":"admin","end":""},{"old":"/api/admin/flag-groups/:id","type":0,"val":"flag-groups","end":""},{"old":"/api/admin/flag-groups/:id","type":1,"val":"id","end":""}],
+    types: placeholder as Registry['admin.flag_groups.update']['types'],
+  },
+  'admin.flag_groups.destroy': {
+    methods: ["DELETE"],
+    pattern: '/api/admin/flag-groups/:id',
+    tokens: [{"old":"/api/admin/flag-groups/:id","type":0,"val":"api","end":""},{"old":"/api/admin/flag-groups/:id","type":0,"val":"admin","end":""},{"old":"/api/admin/flag-groups/:id","type":0,"val":"flag-groups","end":""},{"old":"/api/admin/flag-groups/:id","type":1,"val":"id","end":""}],
+    types: placeholder as Registry['admin.flag_groups.destroy']['types'],
+  },
   'admin.users.index': {
     methods: ["GET","HEAD"],
     pattern: '/api/admin/users',

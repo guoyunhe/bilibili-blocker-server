@@ -46,6 +46,13 @@ export interface ApiDefinition {
       update: typeof routes['admin.flags.update']
       destroy: typeof routes['admin.flags.destroy']
     }
+    flagGroups: {
+      index: typeof routes['admin.flag_groups.index']
+      store: typeof routes['admin.flag_groups.store']
+      show: typeof routes['admin.flag_groups.show']
+      update: typeof routes['admin.flag_groups.update']
+      destroy: typeof routes['admin.flag_groups.destroy']
+    }
     users: {
       index: typeof routes['admin.users.index']
       destroy: typeof routes['admin.users.destroy']

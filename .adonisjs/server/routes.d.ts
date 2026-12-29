@@ -27,6 +27,11 @@ export type ScannedRoutes = {
     'admin.flags.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.flags.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.flags.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.flag_groups.index': { paramsTuple?: []; params?: {} }
+    'admin.flag_groups.store': { paramsTuple?: []; params?: {} }
+    'admin.flag_groups.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.flag_groups.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.flag_groups.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.users.index': { paramsTuple?: []; params?: {} }
     'admin.users.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.votes.index': { paramsTuple?: []; params?: {} }
@@ -51,6 +56,8 @@ export type ScannedRoutes = {
     'account_ratings.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'admin.flags.index': { paramsTuple?: []; params?: {} }
     'admin.flags.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.flag_groups.index': { paramsTuple?: []; params?: {} }
+    'admin.flag_groups.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.users.index': { paramsTuple?: []; params?: {} }
     'admin.votes.index': { paramsTuple?: []; params?: {} }
     'auth.user': { paramsTuple?: []; params?: {} }
@@ -71,6 +78,8 @@ export type ScannedRoutes = {
     'account_ratings.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'admin.flags.index': { paramsTuple?: []; params?: {} }
     'admin.flags.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.flag_groups.index': { paramsTuple?: []; params?: {} }
+    'admin.flag_groups.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.users.index': { paramsTuple?: []; params?: {} }
     'admin.votes.index': { paramsTuple?: []; params?: {} }
     'auth.user': { paramsTuple?: []; params?: {} }
@@ -81,6 +90,7 @@ export type ScannedRoutes = {
     'account_flag_votes.store': { paramsTuple: [ParamValue,ParamValue]; params: {'uid': ParamValue,'code': ParamValue} }
     'account_ratings.store': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'admin.flags.store': { paramsTuple?: []; params?: {} }
+    'admin.flag_groups.store': { paramsTuple?: []; params?: {} }
     'auth.register': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
     'auth.logout': { paramsTuple?: []; params?: {} }
@@ -88,13 +98,16 @@ export type ScannedRoutes = {
   DELETE: {
     'account_ratings.destroy': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'admin.flags.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.flag_groups.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.users.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   PUT: {
     'admin.flags.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.flag_groups.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   PATCH: {
     'admin.flags.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.flag_groups.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

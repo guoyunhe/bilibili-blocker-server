@@ -283,6 +283,66 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin_flags_controller').default['destroy']>>>
     }
   }
+  'admin.flag_groups.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/admin/flag-groups'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin_flag_groups_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin_flag_groups_controller').default['index']>>>
+    }
+  }
+  'admin.flag_groups.store': {
+    methods: ["POST"]
+    pattern: '/api/admin/flag-groups'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/admin_flag_group').adminFlagGroupValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/admin_flag_group').adminFlagGroupValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin_flag_groups_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin_flag_groups_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.flag_groups.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/admin/flag-groups/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin_flag_groups_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin_flag_groups_controller').default['show']>>>
+    }
+  }
+  'admin.flag_groups.update': {
+    methods: ["PUT","PATCH"]
+    pattern: '/api/admin/flag-groups/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/admin_flag_group').adminFlagGroupValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/admin_flag_group').adminFlagGroupValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin_flag_groups_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin_flag_groups_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.flag_groups.destroy': {
+    methods: ["DELETE"]
+    pattern: '/api/admin/flag-groups/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin_flag_groups_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin_flag_groups_controller').default['destroy']>>>
+    }
+  }
   'admin.users.index': {
     methods: ["GET","HEAD"]
     pattern: '/api/admin/users'
