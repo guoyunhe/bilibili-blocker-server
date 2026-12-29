@@ -15,7 +15,7 @@ Bilibili Blocker 的服务端项目，提供账户认证 API、按 UID 查询账
 - `vote:backfill-approved` 命令，为历史上已认可但没有有效投票的账号标记补充管理员投票
 - 从浏览器扩展规则清单导入规则、UID 账号和多对多关联
 - 每小时导出已审核通过的规则到 public Drive，可从 `/uploads/rules/{规则 code}.txt` 下载
-- 每 15 分钟批量查找 `level` 为空的账号，通过 uapis.cn 的 Bilibili 用户信息接口补全用户名、等级和粉丝数
+- 每 15 分钟批量查找 `level` 为空的账号，以每秒最多 1 次的频率调用 uapis.cn 的 Bilibili 用户信息接口补全用户名、等级和粉丝数
 - 用户提交 up vote 或管理员批量导入 UID 后，会通过页面消息通知浏览器扩展，直接更新扩展本地规则缓存并立即生效
 - 社交分享预览图由线上 flag 数据生成并作为静态 PNG 提供
 - 仅在 development 环境运行的演示投票和账号评分 seeder
