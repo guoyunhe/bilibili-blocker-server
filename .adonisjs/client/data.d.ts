@@ -5,13 +5,19 @@
 
 /// <reference path="./manifest.d.ts" />
 import type { InferData, InferVariants } from '@adonisjs/core/types/transformers'
+import type AccountFlagTransformer from '#transformers/account_flag_transformer'
 import type AccountFlagVoteTransformer from '#transformers/account_flag_vote_transformer'
 import type AccountRatingTransformer from '#transformers/account_rating_transformer'
 import type AccountTransformer from '#transformers/account_transformer'
+import type FlagGroupTransformer from '#transformers/flag_group_transformer'
 import type FlagTransformer from '#transformers/flag_transformer'
 import type UserTransformer from '#transformers/user_transformer'
 
 export namespace Data {
+  export type AccountFlag = InferData<AccountFlagTransformer>
+  export namespace AccountFlag {
+    export type Variants = InferVariants<AccountFlagTransformer>
+  }
   export type AccountFlagVote = InferData<AccountFlagVoteTransformer>
   export namespace AccountFlagVote {
     export type Variants = InferVariants<AccountFlagVoteTransformer>
@@ -23,6 +29,10 @@ export namespace Data {
   export type Account = InferData<AccountTransformer>
   export namespace Account {
     export type Variants = InferVariants<AccountTransformer>
+  }
+  export type FlagGroup = InferData<FlagGroupTransformer>
+  export namespace FlagGroup {
+    export type Variants = InferVariants<FlagGroupTransformer>
   }
   export type Flag = InferData<FlagTransformer>
   export namespace Flag {

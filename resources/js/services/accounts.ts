@@ -1,5 +1,7 @@
 import { getAuthToken } from './auth.js'
 
+import type { FlagGroup } from './flags.js'
+
 export type VoteDirection = 'up' | 'down'
 export type FlagStatus = 'approved' | 'rejected' | null
 
@@ -7,6 +9,7 @@ export type AccountFlag = {
   code: string
   name: string
   description: string
+  group: FlagGroup | null
   recommended: boolean
   status: FlagStatus
   upScore: number

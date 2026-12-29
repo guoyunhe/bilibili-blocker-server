@@ -18,12 +18,13 @@ function mergeAccountWithFlags(account: AccountDetails, flags: PublicFlag[]): Ac
 
   return {
     ...account,
-    flags: flags.map(({ code, name, description, recommended }) => {
+    flags: flags.map(({ code, name, description, group, recommended }) => {
       const accountFlag = accountFlagByCode.get(code)
       return {
         code,
         name,
         description,
+        group,
         recommended,
         status: accountFlag?.status ?? null,
         upScore: accountFlag?.upScore ?? 0,

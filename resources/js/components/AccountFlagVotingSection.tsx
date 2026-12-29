@@ -1,4 +1,4 @@
-import { Alert, Anchor, Grid, Group, Text, TextInput, Title } from '@mantine/core'
+import { Alert, Anchor, Badge, Grid, Group, Stack, Text, TextInput, Title } from '@mantine/core'
 import { MagnifyingGlassIcon } from '@phosphor-icons/react/MagnifyingGlass'
 import { WarningCircleIcon } from '@phosphor-icons/react/WarningCircle'
 import { useEffect, useState } from 'react'
@@ -39,9 +39,31 @@ export default function AccountFlagVotingSection({
     ? sortedFlags.filter(
         (flag) =>
           flag.code.toLowerCase().includes(normalizedQuery) ||
-          flag.name.toLowerCase().includes(normalizedQuery)
+          flag.name.toLowerCase().includes(normalizedQuery) ||
+          (flag.group?.name.toLowerCase().includes(normalizedQuery) ?? false)
       )
     : sortedFlags
+  const flagGroups = Array.from(
+    visibleFlags.reduce((groups, flag) => {
+      const groupId = flag.group?.id ?? null
+      const group = groups.get(groupId) ?? {
+        id: groupId,
+        name: flag.group?.name ?? '',
+        order: flag.group?.order ?? 0,
+        flags: [],
+      }
+      group.flags.push(flag)
+      groups.set(groupId, group)
+      return groups
+    }, new Map<number | null, { id: number | null; name: string; order: number; flags: AccountFlag[] }>())
+  )
+    .map(([, group]) => group)
+    .sort((left, right) => {
+      if (left.id === null) return 1
+      if (right.id === null) return -1
+      return left.order - right.order || left.id - right.id
+    })
+  const showGroupHeadings = flagGroups.some((group) => group.name) || flagGroups.length > 1
 
   return (
     <>
@@ -105,18 +127,34 @@ export default function AccountFlagVotingSection({
       ) : visibleFlags.length === 0 ? (
         <Text c="dimmed">未找到匹配的标记。</Text>
       ) : (
-        <Grid gap="sm">
-          {visibleFlags.map((flag) => (
-            <Grid.Col key={flag.code} span={{ base: 12, sm: 6, md: 4, lg: 3 }}>
-              <FlagVoteCard
-                flag={flag}
-                uid={uid}
-                onFlagUpdated={onFlagUpdated}
-                onError={setVoteError}
-              />
-            </Grid.Col>
+        <Stack gap="lg">
+          {flagGroups.map((group) => (
+            <Stack key={group.id ?? '__ungrouped'} gap="sm">
+              {showGroupHeadings && (
+                <Group gap="xs">
+                  <Title order={4} size="h5">
+                    {group.name || '未分组'}
+                  </Title>
+                  <Badge color="gray" variant="light">
+                    {group.flags.length}
+                  </Badge>
+                </Group>
+              )}
+              <Grid gap="sm">
+                {group.flags.map((flag) => (
+                  <Grid.Col key={flag.code} span={{ base: 12, sm: 6, md: 4, lg: 3 }}>
+                    <FlagVoteCard
+                      flag={flag}
+                      uid={uid}
+                      onFlagUpdated={onFlagUpdated}
+                      onError={setVoteError}
+                    />
+                  </Grid.Col>
+                ))}
+              </Grid>
+            </Stack>
           ))}
-        </Grid>
+        </Stack>
       )}
     </>
   )

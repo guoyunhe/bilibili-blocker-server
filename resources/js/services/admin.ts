@@ -11,12 +11,24 @@ export type AdminUser = {
   createdAt: string
 }
 
+export type AdminFlagGroup = {
+  id: number
+  code: string
+  name: string
+  order: number
+}
+
 export type AdminFlag = {
   id: number
   code: string
   name: string
   description: string
+  group: AdminFlagGroup | null
   recommended: boolean
+}
+
+export type AdminFlagInput = Omit<AdminFlag, 'id' | 'group'> & {
+  groupId: number | null
 }
 
 export type RecentVote = {
@@ -95,7 +107,7 @@ export async function getAdminFlags() {
   return readResponse<AdminFlag[]>(response)
 }
 
-export async function createAdminFlag(data: Omit<AdminFlag, 'id'>) {
+export async function createAdminFlag(data: AdminFlagInput) {
   const response = await fetch('/api/admin/flags', {
     method: 'POST',
     headers: {
@@ -108,7 +120,7 @@ export async function createAdminFlag(data: Omit<AdminFlag, 'id'>) {
   return readResponse<AdminFlag>(response)
 }
 
-export async function updateAdminFlag(id: number, data: Omit<AdminFlag, 'id'>) {
+export async function updateAdminFlag(id: number, data: AdminFlagInput) {
   const response = await fetch(`/api/admin/flags/${id}`, {
     method: 'PUT',
     headers: {
@@ -123,6 +135,56 @@ export async function updateAdminFlag(id: number, data: Omit<AdminFlag, 'id'>) {
 
 export async function deleteAdminFlag(id: number) {
   const response = await fetch(`/api/admin/flags/${id}`, {
+    method: 'DELETE',
+    headers: {
+      Accept: 'application/json',
+      ...authorizationHeader(),
+    },
+  })
+  return readUnwrappedResponse<{ message: string }>(response)
+}
+
+export async function getAdminFlagGroups() {
+  const response = await fetch('/api/admin/flag-groups', {
+    headers: {
+      Accept: 'application/json',
+      ...authorizationHeader(),
+    },
+  })
+  return readResponse<AdminFlagGroup[]>(response)
+}
+
+export async function createAdminFlagGroup(data: { code: string; name: string; order: number }) {
+  const response = await fetch('/api/admin/flag-groups', {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+      ...authorizationHeader(),
+    },
+    body: JSON.stringify(data),
+  })
+  return readResponse<AdminFlagGroup>(response)
+}
+
+export async function updateAdminFlagGroup(
+  id: number,
+  data: { code: string; name: string; order: number }
+) {
+  const response = await fetch(`/api/admin/flag-groups/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+      ...authorizationHeader(),
+    },
+    body: JSON.stringify(data),
+  })
+  return readResponse<AdminFlagGroup>(response)
+}
+
+export async function deleteAdminFlagGroup(id: number) {
+  const response = await fetch(`/api/admin/flag-groups/${id}`, {
     method: 'DELETE',
     headers: {
       Accept: 'application/json',

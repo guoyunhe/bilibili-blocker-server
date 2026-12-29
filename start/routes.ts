@@ -52,6 +52,7 @@ router
     router
       .group(() => {
         router.resource('flags', controllers.AdminFlags).apiOnly()
+        router.resource('flag-groups', controllers.AdminFlagGroups).apiOnly()
         router.resource('users', controllers.AdminUsers).only(['index', 'destroy'])
         router.resource('votes', controllers.AdminVotes).only(['index'])
       })

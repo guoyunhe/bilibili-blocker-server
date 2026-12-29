@@ -108,8 +108,25 @@ export class AuthAccessTokenSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class FlagGroupSchema extends BaseModel {
+  static $columns = ['code', 'createdAt', 'id', 'name', 'order', 'updatedAt'] as const
+  $columns = FlagGroupSchema.$columns
+  @column()
+  declare code: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare name: string
+  @column()
+  declare order: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+}
+
 export class FlagSchema extends BaseModel {
-  static $columns = ['code', 'createdAt', 'description', 'id', 'name', 'recommended', 'updatedAt'] as const
+  static $columns = ['code', 'createdAt', 'description', 'flagGroupId', 'id', 'name', 'recommended', 'updatedAt'] as const
   $columns = FlagSchema.$columns
   @column()
   declare code: string
@@ -117,6 +134,8 @@ export class FlagSchema extends BaseModel {
   declare createdAt: DateTime
   @column()
   declare description: string
+  @column()
+  declare flagGroupId: number | null
   @column({ isPrimary: true })
   declare id: number
   @column()

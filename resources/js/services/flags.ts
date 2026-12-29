@@ -1,8 +1,16 @@
+export type FlagGroup = {
+  id: number
+  code: string
+  name: string
+  order: number
+}
+
 export type PublicFlag = {
   id: number
   code: string
   name: string
   description: string
+  group: FlagGroup | null
   recommended: boolean
   uidCount: number
 }

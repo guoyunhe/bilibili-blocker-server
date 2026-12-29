@@ -4,11 +4,16 @@ import { BaseTransformer } from '@adonisjs/core/transformers'
 
 export default class AccountFlagTransformer extends BaseTransformer<AccountFlag> {
   toObject() {
+    const flag = this.resource.flag
+    const group = flag.group
     return {
       // TODO: remove legacy flat flag fields once clients migrate to the `flag` property
-      ...this.pick(this.resource.flag, ['code', 'name', 'description', 'recommended']),
+      ...this.pick(flag, ['code', 'name', 'description', 'recommended']),
+      group: group
+        ? { id: group.id, code: group.code, name: group.name, order: group.order }
+        : null,
       ...this.pick(this.resource, ['id', 'status', 'upScore', 'downScore', 'score']),
-      flag: FlagTransformer.transform(this.resource.flag),
+      flag: FlagTransformer.transform(flag),
     }
   }
 }

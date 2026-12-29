@@ -8,6 +8,7 @@ export default class FlagsController {
     const flags = await Flag.query()
       .orderBy('code')
       .withCount('accountFlags', (query) => query.as('uidCount'))
+      .preload('group')
 
     return serialize(FlagTransformer.transform(flags))
   }

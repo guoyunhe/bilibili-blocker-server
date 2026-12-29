@@ -5,6 +5,7 @@ import {
   Flex,
   Group,
   Modal,
+  NumberInput,
   Paper,
   Select,
   SimpleGrid,
@@ -26,33 +27,52 @@ import { useEffect, useState } from 'react'
 import { voteForFlag } from '../services/accounts.js'
 import {
   createAdminFlag,
+  createAdminFlagGroup,
   deleteAdminFlag,
+  deleteAdminFlagGroup,
+  getAdminFlagGroups,
   getAdminFlags,
   updateAdminFlag,
+  updateAdminFlagGroup,
   type AdminFlag,
+  type AdminFlagGroup,
+  type AdminFlagInput,
 } from '../services/admin.js'
 import { sendAddRuleUidsMessage } from '../services/extension.js'
 import { errorMessage } from '../utils/error_message.js'
 import { useIsMobile } from '../utils/use_is_mobile.js'
 import styles from './AdminPage.module.css'
 
-type AdminFlagValues = Omit<AdminFlag, 'id'>
+type AdminFlagValues = {
+  code: string
+  name: string
+  description: string
+  groupId: string | null
+  recommended: boolean
+}
 
 const emptyValues: AdminFlagValues = {
   code: '',
   name: '',
   description: '',
+  groupId: null,
   recommended: true,
 }
 
 export default function AdminFlagsSection() {
   const isMobile = useIsMobile()
   const [flags, setFlags] = useState<AdminFlag[]>([])
+  const [groups, setGroups] = useState<AdminFlagGroup[]>([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [deletingFlagId, setDeletingFlagId] = useState<number | null>(null)
   const [editingFlag, setEditingFlag] = useState<AdminFlag | null>(null)
   const [modalOpened, setModalOpened] = useState(false)
+  const [groupModalOpened, setGroupModalOpened] = useState(false)
+  const [editingGroup, setEditingGroup] = useState<AdminFlagGroup | null>(null)
+  const [savingGroup, setSavingGroup] = useState(false)
+  const [deletingGroupId, setDeletingGroupId] = useState<number | null>(null)
+  const [groupError, setGroupError] = useState('')
   const [importModalOpened, setImportModalOpened] = useState(false)
   const [importFlagCode, setImportFlagCode] = useState<string | null>(null)
   const [importUids, setImportUids] = useState('')
@@ -76,12 +96,27 @@ export default function AdminFlagsSection() {
       description: (value) => (value.trim() ? null : '请输入描述'),
     },
   })
+  const groupForm = useForm({
+    initialValues: { code: '', name: '', order: 0 },
+    validate: {
+      code: (value) =>
+        /^[a-z0-9_-]{1,32}$/.test(value.trim())
+          ? null
+          : '代码只能包含小写英文字母、数字、连字符和下划线，长度为 1–32 个字符',
+      name: (value) => (value.trim() ? null : '请输入分组名称'),
+      order: (value) =>
+        Number.isInteger(Number(value)) && Number(value) >= 0 ? null : '请输入非负整数',
+    },
+  })
 
   async function loadFlags() {
     setError('')
+    setGroupError('')
     setLoading(true)
     try {
-      setFlags(await getAdminFlags())
+      const [flagResult, groupResult] = await Promise.all([getAdminFlags(), getAdminFlagGroups()])
+      setFlags(flagResult)
+      setGroups(groupResult)
     } catch (reason) {
       setError(errorMessage(reason))
     } finally {
@@ -107,6 +142,7 @@ export default function AdminFlagsSection() {
       code: flag.code,
       name: flag.name,
       description: flag.description,
+      groupId: flag.group ? String(flag.group.id) : null,
       recommended: flag.recommended,
     })
     form.clearErrors()
@@ -114,13 +150,30 @@ export default function AdminFlagsSection() {
     setModalOpened(true)
   }
 
+  function openCreateGroupModal() {
+    setEditingGroup(null)
+    groupForm.setValues({ code: '', name: '', order: 0 })
+    groupForm.clearErrors()
+    setGroupError('')
+    setGroupModalOpened(true)
+  }
+
+  function openEditGroupModal(group: AdminFlagGroup) {
+    setEditingGroup(group)
+    groupForm.setValues({ code: group.code, name: group.name, order: group.order })
+    groupForm.clearErrors()
+    setGroupError('')
+    setGroupModalOpened(true)
+  }
+
   const handleSubmit = form.onSubmit(async (values) => {
     setError('')
     setSaving(true)
-    const data = {
+    const data: AdminFlagInput = {
       code: values.code.trim(),
       name: values.name.trim(),
       description: values.description.trim(),
+      groupId: values.groupId ? Number(values.groupId) : null,
       recommended: values.recommended,
     }
 
@@ -138,6 +191,48 @@ export default function AdminFlagsSection() {
       setSaving(false)
     }
   })
+
+  const handleGroupSubmit = groupForm.onSubmit(async (values) => {
+    setGroupError('')
+    setSavingGroup(true)
+    try {
+      const data = {
+        code: values.code.trim(),
+        name: values.name.trim(),
+        order: Number(values.order),
+      }
+      if (editingGroup) {
+        await updateAdminFlagGroup(editingGroup.id, data)
+      } else {
+        await createAdminFlagGroup(data)
+      }
+      setGroupModalOpened(false)
+      await loadFlags()
+    } catch (reason) {
+      setGroupError(errorMessage(reason))
+    } finally {
+      setSavingGroup(false)
+    }
+  })
+
+  async function handleGroupDelete(group: AdminFlagGroup) {
+    if (
+      !window.confirm(`确定删除分组「${group.name}」吗？该分组下的标记将变为未分组，且无法撤销。`)
+    ) {
+      return
+    }
+
+    setGroupError('')
+    setDeletingGroupId(group.id)
+    try {
+      await deleteAdminFlagGroup(group.id)
+      await loadFlags()
+    } catch (reason) {
+      setGroupError(errorMessage(reason))
+    } finally {
+      setDeletingGroupId(null)
+    }
+  }
 
   async function handleDelete(flag: AdminFlag) {
     if (
@@ -233,11 +328,92 @@ export default function AdminFlagsSection() {
           >
             <div>
               <Title order={2} size="h3">
+                分组管理
+              </Title>
+              <Text c="dimmed" mt={4} size="sm">
+                管理投票页面的 flag 分组。删除分组后，其下标记将变为未分组。共 {groups.length} 个。
+              </Text>
+            </div>
+            <Button
+              fullWidth={isMobile}
+              leftSection={<PlusIcon size={18} />}
+              onClick={openCreateGroupModal}
+            >
+              新增分组
+            </Button>
+          </Flex>
+
+          {groupError && !groupModalOpened && (
+            <Alert color="red" icon={<WarningCircleIcon size={20} />} title="操作失败">
+              {groupError}
+            </Alert>
+          )}
+
+          <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="sm">
+            {groups.map((group) => (
+              <Paper key={group.id} p="md" radius="md" withBorder>
+                <Stack gap="xs" h="100%">
+                  <div className={styles.cardHeading}>
+                    <Text fw={600} size="sm">
+                      {group.name}
+                    </Text>
+                    <Text c="dimmed" size="xs">
+                      {group.code} · 排序 {group.order} · ID {group.id}
+                    </Text>
+                  </div>
+                  <Group className={styles.cardActions} gap="xs" grow>
+                    <Button
+                      leftSection={<PencilSimpleIcon size={16} />}
+                      size="xs"
+                      variant="light"
+                      onClick={() => openEditGroupModal(group)}
+                    >
+                      编辑
+                    </Button>
+                    <Button
+                      color="red"
+                      disabled={deletingGroupId !== null}
+                      loading={deletingGroupId === group.id}
+                      leftSection={<TrashIcon size={16} />}
+                      size="xs"
+                      variant="light"
+                      onClick={() => void handleGroupDelete(group)}
+                    >
+                      删除
+                    </Button>
+                  </Group>
+                </Stack>
+              </Paper>
+            ))}
+          </SimpleGrid>
+          {!loading && groups.length === 0 && (
+            <Text c="dimmed" py="md" ta="center">
+              暂无分组
+            </Text>
+          )}
+          {loading && (
+            <Text c="dimmed" py="md" ta="center">
+              正在加载分组…
+            </Text>
+          )}
+        </Stack>
+      </Paper>
+
+      <Paper className={styles.section} p={{ base: 'md', sm: 'lg' }} radius="lg" withBorder>
+        <Stack gap="md">
+          <Flex
+            align={isMobile ? 'stretch' : 'flex-end'}
+            direction={isMobile ? 'column' : 'row'}
+            gap="md"
+            justify="space-between"
+          >
+            <div>
+              <Title order={2} size="h3">
                 标记管理
               </Title>
               <Text c="dimmed" mt={4} size="sm">
-                管理标记代码、名称和描述。删除标记会同时删除其账号关联与投票记录。共 {flags.length}{' '}
-                个。
+                管理标记代码、名称、描述和分组。删除标记会同时删除其账号关联与投票记录。共{' '}
+                {flags.length} 个。
               </Text>
             </div>
             <Group gap="xs" grow={isMobile} w={isMobile ? '100%' : undefined}>
@@ -269,6 +445,9 @@ export default function AdminFlagsSection() {
                           </Text>
                           <Text c="dimmed" size="xs">
                             {flag.code}
+                          </Text>
+                          <Text c="dimmed" size="xs">
+                            {flag.group?.name ?? '未分组'}
                           </Text>
                         </div>
                         <Badge color={flag.recommended ? 'bilibili' : 'gray'} variant="light">
@@ -316,12 +495,13 @@ export default function AdminFlagsSection() {
             </Stack>
           ) : (
             <div className={styles.tableScroll}>
-              <Table highlightOnHover miw={760} striped>
+              <Table highlightOnHover miw={860} striped>
                 <Table.Thead>
                   <Table.Tr>
                     <Table.Th>代码</Table.Th>
                     <Table.Th>名称</Table.Th>
                     <Table.Th>描述</Table.Th>
+                    <Table.Th>分组</Table.Th>
                     <Table.Th>推荐屏蔽</Table.Th>
                     <Table.Th />
                   </Table.Tr>
@@ -332,6 +512,7 @@ export default function AdminFlagsSection() {
                       <Table.Td>{flag.code}</Table.Td>
                       <Table.Td>{flag.name}</Table.Td>
                       <Table.Td>{flag.description}</Table.Td>
+                      <Table.Td>{flag.group?.name ?? '未分组'}</Table.Td>
                       <Table.Td>{flag.recommended ? '是' : '否'}</Table.Td>
                       <Table.Td>
                         <Group gap="xs" wrap="nowrap">
@@ -360,7 +541,7 @@ export default function AdminFlagsSection() {
                   ))}
                   {!loading && flags.length === 0 && (
                     <Table.Tr>
-                      <Table.Td colSpan={5}>
+                      <Table.Td colSpan={6}>
                         <Text c="dimmed" py="md" ta="center">
                           暂无标记
                         </Text>
@@ -369,7 +550,7 @@ export default function AdminFlagsSection() {
                   )}
                   {loading && (
                     <Table.Tr>
-                      <Table.Td colSpan={5}>
+                      <Table.Td colSpan={6}>
                         <Text c="dimmed" py="md" ta="center">
                           正在加载标记…
                         </Text>
@@ -404,6 +585,15 @@ export default function AdminFlagsSection() {
             />
             <TextInput label="名称" maxLength={128} {...form.getInputProps('name')} />
             <Textarea autosize label="描述" minRows={3} {...form.getInputProps('description')} />
+            <Select
+              clearable
+              data={groups.map((group) => ({ value: String(group.id), label: group.name }))}
+              description="用于在投票页面归类展示，留空表示未分组。"
+              label="分组"
+              placeholder="选择分组"
+              searchable
+              {...form.getInputProps('groupId')}
+            />
             <Switch
               label="浏览器插件中推荐屏蔽此规则"
               {...form.getInputProps('recommended', { type: 'checkbox' })}
@@ -413,6 +603,45 @@ export default function AdminFlagsSection() {
                 取消
               </Button>
               <Button loading={saving} type="submit">
+                保存
+              </Button>
+            </Group>
+          </Stack>
+        </form>
+      </Modal>
+
+      <Modal
+        fullScreen={isMobile}
+        opened={groupModalOpened}
+        title={editingGroup ? '编辑分组' : '新增分组'}
+        onClose={() => setGroupModalOpened(false)}
+      >
+        <form onSubmit={handleGroupSubmit}>
+          <Stack>
+            {groupError && (
+              <Alert color="red" icon={<WarningCircleIcon size={20} />} title="操作失败">
+                {groupError}
+              </Alert>
+            )}
+            <TextInput
+              description="用于 API，只允许小写英文字母、数字、连字符和下划线。"
+              label="分组代码"
+              maxLength={32}
+              {...groupForm.getInputProps('code')}
+            />
+            <TextInput label="分组名称" maxLength={64} {...groupForm.getInputProps('name')} />
+            <NumberInput
+              description="数字越小越靠前。"
+              label="排序"
+              min={0}
+              step={1}
+              {...groupForm.getInputProps('order')}
+            />
+            <Group justify="flex-end">
+              <Button variant="default" onClick={() => setGroupModalOpened(false)}>
+                取消
+              </Button>
+              <Button loading={savingGroup} type="submit">
                 保存
               </Button>
             </Group>
@@ -464,7 +693,7 @@ export default function AdminFlagsSection() {
           <Select
             data={flags.map((flag) => ({
               value: flag.code,
-              label: `${flag.name} (${flag.code})`,
+              label: `${flag.group ? `[${flag.group.name}] ` : ''}${flag.name} (${flag.code})`,
             }))}
             label="标记"
             placeholder="选择要投票的标记"

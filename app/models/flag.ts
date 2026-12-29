@@ -1,9 +1,10 @@
 import { FlagSchema } from '#database/schema'
-import { hasMany } from '@adonisjs/lucid/orm'
-import type { HasMany } from '@adonisjs/lucid/types/relations'
+import { belongsTo, hasMany } from '@adonisjs/lucid/orm'
+import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
 
 import AccountFlag from '#models/account_flag'
 import AccountFlagVote from '#models/account_flag_vote'
+import FlagGroup from '#models/flag_group'
 
 export default class Flag extends FlagSchema {
   @hasMany(() => AccountFlag)
@@ -11,4 +12,7 @@ export default class Flag extends FlagSchema {
 
   @hasMany(() => AccountFlagVote)
   declare votes: HasMany<typeof AccountFlagVote>
+
+  @belongsTo(() => FlagGroup)
+  declare group: BelongsTo<typeof FlagGroup>
 }
