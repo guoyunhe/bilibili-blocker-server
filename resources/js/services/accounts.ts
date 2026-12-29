@@ -9,8 +9,6 @@ export type AccountFlag = {
   description: string
   recommended: boolean
   status: FlagStatus
-  upVotes: number
-  downVotes: number
   upScore: number
   downScore: number
   score: number

@@ -26,8 +26,6 @@ function mergeAccountWithFlags(account: AccountDetails, flags: PublicFlag[]): Ac
         description,
         recommended,
         status: accountFlag?.status ?? null,
-        upVotes: accountFlag?.upVotes ?? 0,
-        downVotes: accountFlag?.downVotes ?? 0,
         upScore: accountFlag?.upScore ?? 0,
         downScore: accountFlag?.downScore ?? 0,
         score: accountFlag?.score ?? 0,
