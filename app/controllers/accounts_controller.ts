@@ -16,6 +16,7 @@ export default class AccountsController {
     await updateAccountProfile(uid, {
       username: typeof username === 'string' ? username : undefined,
       level: request.input('level'),
+      follower: request.input('follower'),
     })
 
     const account =

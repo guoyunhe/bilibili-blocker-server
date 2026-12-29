@@ -102,6 +102,7 @@ router.on('*').setHandler(async ({ request, view }) => {
     await updateAccountProfile(accountMatch[1], {
       username: typeof username === 'string' ? username : undefined,
       level: request.input('level'),
+      follower: request.input('follower'),
     })
   }
   const isHomepage = pathname === '/'
