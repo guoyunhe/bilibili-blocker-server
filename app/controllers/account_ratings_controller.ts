@@ -2,6 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 
 import Account from '#models/account'
+import { preloadAccountFlagDetails } from '#models/account_flag'
 import AccountRating, { recalculateAccountRating } from '#models/account_rating'
 import AccountRatingTransformer from '#transformers/account_rating_transformer'
 import AccountTransformer from '#transformers/account_transformer'
@@ -79,6 +80,7 @@ export default class AccountRatingsController {
     const accountWithRatingCount = await Account.query()
       .where('id', account.id)
       .withCount('ratings')
+      .preload('accountFlags', preloadAccountFlagDetails)
       .firstOrFail()
 
     return serialize(AccountTransformer.transform(accountWithRatingCount))
@@ -104,7 +106,11 @@ export default class AccountRatingsController {
     }
 
     const accountForTransform = account
-      ? await Account.query().where('id', account.id).withCount('ratings').firstOrFail()
+      ? await Account.query()
+          .where('id', account.id)
+          .withCount('ratings')
+          .preload('accountFlags', preloadAccountFlagDetails)
+          .firstOrFail()
       : new Account()
     if (!accountForTransform.$isPersisted) accountForTransform.uid = uid
 

@@ -1,10 +1,16 @@
 import { AccountsFlagSchema } from '#database/schema'
+import db from '@adonisjs/lucid/services/db'
 import { belongsTo, hasMany } from '@adonisjs/lucid/orm'
-import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
+import type {
+  BelongsTo,
+  HasMany,
+  HasManyQueryBuilderContract,
+} from '@adonisjs/lucid/types/relations'
 
 import AccountFlagVote from '#models/account_flag_vote'
 import Account from '#models/account'
 import Flag from '#models/flag'
+import { weightedVoteScoreSql } from '#services/account_flag_score_service'
 
 export type AccountFlagStatus = 'approved' | 'rejected' | null
 
@@ -24,4 +30,27 @@ export default class AccountFlag extends AccountsFlagSchema {
 
   @hasMany(() => AccountFlagVote)
   declare votes: HasMany<typeof AccountFlagVote>
+}
+
+export function preloadAccountFlagDetails(
+  query: HasManyQueryBuilderContract<typeof AccountFlag, AccountFlag>
+) {
+  const scoreSql = `(
+    SELECT COALESCE(${weightedVoteScoreSql('votes', 'users')}, 0)
+    FROM account_flag_votes AS votes
+    INNER JOIN users ON users.id = votes.user_id
+    WHERE votes.account_flag_id = accounts_flags.id
+  )`
+
+  query
+    .join('flags', 'flags.id', 'accounts_flags.flag_id')
+    .select('accounts_flags.*')
+    .preload('flag', (flagQuery) =>
+      flagQuery.select('id', 'code', 'name', 'description', 'recommended')
+    )
+    .preload('votes', (votesQuery) => {
+      votesQuery.whereNot('vote', 0).preload('user', (userQuery) => userQuery.select('id', 'role'))
+    })
+    .orderBy(db.raw(scoreSql), 'desc')
+    .orderBy('flags.code', 'asc')
 }
