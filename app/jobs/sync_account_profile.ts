@@ -19,7 +19,7 @@ export default class SyncAccountProfile extends Job<SyncAccountProfilePayload> {
   }
 
   async execute() {
-    const accounts = await Account.query().whereNull('level').limit(batchSize)
+    const accounts = await Account.query().whereNull('follower').limit(batchSize)
 
     if (accounts.length === 0) return
 
