@@ -4,6 +4,12 @@
   height: 100%;
 }
 
+.approved {
+  border-width: 2px;
+  border-color: var(--mantine-color-bilibili-6);
+  background-color: var(--mantine-color-bilibili-light);
+}
+
 .flagCardContent {
   display: flex;
   flex: 1;

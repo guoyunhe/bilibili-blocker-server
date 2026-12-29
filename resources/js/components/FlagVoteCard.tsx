@@ -1,4 +1,5 @@
-import { Badge, Button, Card, Group, Text } from '@mantine/core'
+import { Button, Card, Group, Text } from '@mantine/core'
+import clsx from 'clsx'
 import { ThumbsDownIcon } from '@phosphor-icons/react/ThumbsDown'
 import { ThumbsUpIcon } from '@phosphor-icons/react/ThumbsUp'
 import { useEffect, useState } from 'react'
@@ -24,12 +25,7 @@ type FlagVoteCardProps = {
   onError: (message: string) => void
 }
 
-export default function FlagVoteCard({
-  flag,
-  uid,
-  onFlagUpdated,
-  onError,
-}: FlagVoteCardProps) {
+export default function FlagVoteCard({ flag, uid, onFlagUpdated, onError }: FlagVoteCardProps) {
   const [pathname, navigate] = useLocation()
   const search = useSearch()
   const { authReady, user } = useAuth()
@@ -103,24 +99,17 @@ export default function FlagVoteCard({
   }
 
   return (
-    <Card className={styles.flagItem} padding="md" radius="md" withBorder>
+    <Card
+      className={clsx(styles.flagItem, {
+        [styles.approved]: flag.status === 'approved',
+      })}
+      padding="md"
+      radius="md"
+      withBorder
+    >
       <div className={styles.flagCardContent}>
         <div>
-          <Group gap="sm">
-            <Text fw={600}>{flag.name}</Text>
-            <Badge
-              color={
-                flag.status === 'approved'
-                  ? 'bilibili'
-                  : flag.status === 'rejected'
-                    ? 'bilibiliPink'
-                    : 'gray'
-              }
-              variant="light"
-            >
-              {flag.status === 'approved' ? '认可' : flag.status === 'rejected' ? '不认可' : '待定'}
-            </Badge>
-          </Group>
+          <Text fw={600}>{flag.name}</Text>
           <Text className={styles.flagDescription} c="dimmed" mt={4} size="sm">
             {flag.description}
           </Text>
