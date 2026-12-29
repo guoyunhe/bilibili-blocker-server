@@ -5,7 +5,7 @@ import Account from '#models/account'
 import Flag from '#models/flag'
 
 const batchSize = 1000
-const ruleUrl = 'https://bilibili-blocker.netlify.app/rules'
+const ruleUrl = 'https://bilibili-blocker.guoyunhe.me/uploads/rules'
 
 async function downloadFlagAccounts(code: string) {
   const response = await fetch(`${ruleUrl}/${code}.txt`, {

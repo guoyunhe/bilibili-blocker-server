@@ -7,42 +7,42 @@ import User from '#models/user'
 import { recalculateAccountFlags } from '#services/account_flag_score_service'
 
 const seededVoteDefinitions = [
-  { userEmail: 'admin@example.com', flagCode: 'aislop', vote: 3 },
-  { userEmail: 'user@example.com', flagCode: 'aislop', vote: 1 },
-  { userEmail: 'admin@example.com', flagCode: 'aivoice', vote: -3 },
-  { userEmail: 'user@example.com', flagCode: 'aivoice', vote: 1 },
-  { userEmail: 'admin@example.com', flagCode: 'spam', vote: -3 },
-  { userEmail: 'user@example.com', flagCode: 'spam', vote: -1 },
+  { userEmail: 'admin@example.com', flagCode: 'aiduanju', vote: 3 },
+  { userEmail: 'user@example.com', flagCode: 'aiduanju', vote: 1 },
+  { userEmail: 'admin@example.com', flagCode: 'aipeiyin', vote: -3 },
+  { userEmail: 'user@example.com', flagCode: 'aipeiyin', vote: 1 },
+  { userEmail: 'admin@example.com', flagCode: 'ganshui', vote: -3 },
+  { userEmail: 'user@example.com', flagCode: 'ganshui', vote: -1 },
 ] as const
 
 export default class AccountFlagVoteSeeder extends BaseSeeder {
   static environment = ['development']
 
   async run() {
-    const [account, admin, user, aiSlopFlag, aiVoiceFlag, spamFlag] = await Promise.all([
+    const [account, admin, user, aiDramaFlag, aiVoiceFlag, slopFlag] = await Promise.all([
       Account.query().orderBy('uid').first(),
       User.findBy('email', 'admin@example.com'),
       User.findBy('email', 'user@example.com'),
-      Flag.findBy('code', 'aislop'),
-      Flag.findBy('code', 'aivoice'),
-      Flag.findBy('code', 'spam'),
+      Flag.findBy('code', 'aiduanju'),
+      Flag.findBy('code', 'aipeiyin'),
+      Flag.findBy('code', 'ganshui'),
     ])
 
     if (!account) throw new Error('Cannot seed votes: no accounts are available')
     if (!admin) throw new Error('Cannot seed votes: demo admin user is missing')
     if (!user) throw new Error('Cannot seed votes: demo user is missing')
-    if (!aiSlopFlag) throw new Error('Cannot seed votes: "aislop" flag is missing')
-    if (!aiVoiceFlag) throw new Error('Cannot seed votes: "aivoice" flag is missing')
-    if (!spamFlag) throw new Error('Cannot seed votes: "spam" flag is missing')
+    if (!aiDramaFlag) throw new Error('Cannot seed votes: "aiduanju" flag is missing')
+    if (!aiVoiceFlag) throw new Error('Cannot seed votes: "aipeiyin" flag is missing')
+    if (!slopFlag) throw new Error('Cannot seed votes: "ganshui" flag is missing')
 
     const userIdByEmail = new Map([
       [admin.email, admin.id],
       [user.email, user.id],
     ])
     const flagIdByCode = new Map([
-      [aiSlopFlag.code, aiSlopFlag.id],
+      [aiDramaFlag.code, aiDramaFlag.id],
       [aiVoiceFlag.code, aiVoiceFlag.id],
-      [spamFlag.code, spamFlag.id],
+      [slopFlag.code, slopFlag.id],
     ])
     const flagIds = [...flagIdByCode.values()]
     const now = new Date()

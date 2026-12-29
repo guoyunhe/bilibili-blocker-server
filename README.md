@@ -86,7 +86,7 @@ Seeder 只会在 development/test 环境创建以下演示账户，不要在真�
 | 管理员   | `admin@example.com` | `Admin123!` |
 | 普通用户 | `user@example.com`  | `User123!`  |
 
-`node ace db:seed` 还会运行规则数据 seeder，从 Bilibili Blocker CDN 下载规则文件，将规则写入 `flags`，将去重后的 UID 写入 `accounts`，并同步 `accounts_flags` 关联。执行该 seeder 需要网络连接；规则 code 和中文名称保存在 seeder 中，UID 列表不会随项目仓库分发。
+`node ace db:seed` 还会运行规则数据 seeder，从线上 flags API（`https://bilibili-blocker.guoyunhe.me/api/flags`）初始化 `flag_groups` 和 `flags`，再从线上规则文件接口下载规则文件，将去重后的 UID 写入 `accounts`，并同步 `accounts_flags` 关联。执行该 seeder 需要网络连接；规则定义和 UID 列表均不会随项目仓库分发。
 
 投票和账号评分 seeder 使用演示用户和已导入的账号、flag 创建可重复运行的示例投票与评分，仅在 development 环境执行。
 
