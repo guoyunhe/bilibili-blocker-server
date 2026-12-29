@@ -2,6 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 
 import User from '#models/user'
+import { recalculateAccountRating } from '#models/account_rating'
 import { recalculateAccountFlags } from '#services/account_flag_score_service'
 import UserTransformer from '#transformers/user_transformer'
 
@@ -40,12 +41,21 @@ export default class AdminUsersController {
         .whereNot('vote', 0)
         .distinct('account_flag_id')
         .select('account_flag_id')
+      const ratedAccounts = await trx
+        .query()
+        .from('account_ratings')
+        .where('user_id', user.id)
+        .distinct('account_id')
+        .select('account_id')
 
       await User.query({ client: trx }).where('id', user.id).delete()
       await recalculateAccountFlags(
         votedAccountFlags.map(({ account_flag_id }) => Number(account_flag_id)),
         trx
       )
+      for (const { account_id: accountId } of ratedAccounts) {
+        await recalculateAccountRating(Number(accountId), trx)
+      }
     })
 
     return response.ok({ message: '用户已删除' })
