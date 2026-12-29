@@ -65,9 +65,9 @@ export default class FlagSeeder extends BaseSeeder {
     const groups = await FlagGroup.query().select('id', 'code')
     const groupIdByCode = new Map(groups.map((group) => [group.code, group.id]))
     const flagRecords = flagDefinitions.map(({ groupCode, ...flag }) => {
-      const flagGroupId = groupIdByCode.get(groupCode)
-      if (flagGroupId === undefined) throw new Error(`Flag group "${groupCode}" was not created`)
-      return { ...flag, flagGroupId }
+      const groupId = groupIdByCode.get(groupCode)
+      if (groupId === undefined) throw new Error(`Flag group "${groupCode}" was not created`)
+      return { ...flag, groupId }
     })
 
     for (let index = 0; index < flagRecords.length; index += batchSize) {

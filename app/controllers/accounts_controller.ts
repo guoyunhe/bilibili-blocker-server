@@ -28,7 +28,7 @@ export default class AccountsController {
             .select('accounts_flags.*')
             .preload('flag', (flagQuery) =>
               flagQuery
-                .select('id', 'code', 'name', 'description', 'flag_group_id', 'recommended')
+                .select('id', 'code', 'name', 'description', 'group_id', 'recommended')
                 .preload('group')
             )
             .orderBy('accounts_flags.score', 'desc')

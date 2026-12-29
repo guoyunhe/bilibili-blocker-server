@@ -13,6 +13,6 @@ export default class Flag extends FlagSchema {
   @hasMany(() => AccountFlagVote)
   declare votes: HasMany<typeof AccountFlagVote>
 
-  @belongsTo(() => FlagGroup)
+  @belongsTo(() => FlagGroup, { foreignKey: 'groupId' })
   declare group: BelongsTo<typeof FlagGroup>
 }

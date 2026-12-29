@@ -33,8 +33,7 @@ export default class AdminFlagsController {
       return response.badRequest({ message: 'Flag 分组不存在' })
     }
 
-    const { groupId, ...flagData } = data
-    const flag = await Flag.create({ ...flagData, flagGroupId: groupId ?? null })
+    const flag = await Flag.create(data)
 
     await flag.refresh()
     await flag.load('group')
@@ -57,8 +56,7 @@ export default class AdminFlagsController {
       return response.badRequest({ message: 'Flag 分组不存在' })
     }
 
-    const { groupId, ...flagData } = data
-    flag.merge({ ...flagData, ...(groupId !== undefined ? { flagGroupId: groupId } : {}) })
+    flag.merge(data)
     await flag.save()
     await flag.refresh()
     await flag.load('group')

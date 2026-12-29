@@ -63,7 +63,7 @@ export default class AdminFlagGroupsController {
 
   async destroy({ params, response }: HttpContext) {
     const group = await FlagGroup.findOrFail(params.id)
-    await Flag.query().where('flagGroupId', group.id).update({ flagGroupId: null })
+    await Flag.query().where('groupId', group.id).update({ groupId: null })
     await group.delete()
 
     return response.ok({ message: '分组已删除' })

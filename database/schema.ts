@@ -126,7 +126,7 @@ export class FlagGroupSchema extends BaseModel {
 }
 
 export class FlagSchema extends BaseModel {
-  static $columns = ['code', 'createdAt', 'description', 'flagGroupId', 'id', 'name', 'recommended', 'updatedAt'] as const
+  static $columns = ['code', 'createdAt', 'description', 'groupId', 'id', 'name', 'recommended', 'updatedAt'] as const
   $columns = FlagSchema.$columns
   @column()
   declare code: string
@@ -135,7 +135,7 @@ export class FlagSchema extends BaseModel {
   @column()
   declare description: string
   @column()
-  declare flagGroupId: number | null
+  declare groupId: number | null
   @column({ isPrimary: true })
   declare id: number
   @column()
