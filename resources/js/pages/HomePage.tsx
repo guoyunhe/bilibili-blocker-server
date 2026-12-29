@@ -85,7 +85,7 @@ export default function HomePage() {
   }, [])
 
   return (
-    <Container className={styles.homePage} size="lg">
+    <Container className={styles.homePage} size="xl">
       <Stack align="center" gap="xl">
         <SimpleGrid
           className={styles.communityStats}

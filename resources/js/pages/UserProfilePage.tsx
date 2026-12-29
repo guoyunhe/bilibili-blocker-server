@@ -75,7 +75,7 @@ export default function UserProfilePage() {
   }, [userId, page, ratingPage])
 
   return (
-    <Container className={styles.profilePage} size="lg">
+    <Container className={styles.profilePage} size="xl">
       <Stack gap="lg">
         {loading && !profile && (
           <Group c="dimmed" gap="sm">

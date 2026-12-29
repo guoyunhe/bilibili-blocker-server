@@ -84,7 +84,7 @@ export default function AppHeader({ logoutBusy, onLogout }: AppHeaderProps) {
                   {user.role === 'admin' && (
                     <Menu.Item
                       component={Link}
-                      href="/admin"
+                      href="/admin/flags"
                       leftSection={<GearSixIcon size={17} />}
                     >
                       管理员后台

@@ -10,7 +10,7 @@ const externalLinks = [
 export default function AppFooter() {
   return (
     <footer className={styles.siteFooter}>
-      <Container className={styles.siteFooterInner} size="lg">
+      <Container className={styles.siteFooterInner} size="xl">
         <Text c="dimmed" size="sm">
           Bilibili Blocker
         </Text>

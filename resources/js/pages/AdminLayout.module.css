@@ -3,6 +3,16 @@
   padding-bottom: 56px;
 }
 
+.content {
+  width: 100%;
+  min-width: 0;
+}
+
+.content > * {
+  width: 100%;
+  min-width: 0;
+}
+
 .section {
   border-color: var(--mantine-color-default-border);
   background: var(--mantine-color-body);

@@ -41,7 +41,8 @@ import {
 import { sendAddRuleUidsMessage } from '../services/extension.js'
 import { errorMessage } from '../utils/error_message.js'
 import { useIsMobile } from '../utils/use_is_mobile.js'
-import styles from './AdminPage.module.css'
+import AdminLayout from './AdminLayout.js'
+import styles from './AdminLayout.module.css'
 
 type AdminFlagValues = {
   code: string
@@ -59,7 +60,7 @@ const emptyValues: AdminFlagValues = {
   recommended: true,
 }
 
-export default function AdminFlagsSection() {
+export default function AdminFlagsPage() {
   const isMobile = useIsMobile()
   const [flags, setFlags] = useState<AdminFlag[]>([])
   const [groups, setGroups] = useState<AdminFlagGroup[]>([])
@@ -317,205 +318,149 @@ export default function AdminFlagsSection() {
   }
 
   return (
-    <>
-      <Paper className={styles.section} p={{ base: 'md', sm: 'lg' }} radius="lg" withBorder>
-        <Stack gap="md">
-          <Flex
-            align={isMobile ? 'stretch' : 'flex-end'}
-            direction={isMobile ? 'column' : 'row'}
-            gap="md"
-            justify="space-between"
-          >
-            <div>
-              <Title order={2} size="h3">
-                分组管理
-              </Title>
-              <Text c="dimmed" mt={4} size="sm">
-                管理投票页面的 flag 分组。删除分组后，其下标记将变为未分组。共 {groups.length} 个。
-              </Text>
-            </div>
-            <Button
-              fullWidth={isMobile}
-              leftSection={<PlusIcon size={18} />}
-              onClick={openCreateGroupModal}
+    <AdminLayout>
+      <Stack gap="xl">
+        <Paper className={styles.section} p={{ base: 'md', sm: 'lg' }} radius="lg" withBorder>
+          <Stack gap="md">
+            <Flex
+              align={isMobile ? 'stretch' : 'flex-end'}
+              direction={isMobile ? 'column' : 'row'}
+              gap="md"
+              justify="space-between"
             >
-              新增分组
-            </Button>
-          </Flex>
-
-          {groupError && !groupModalOpened && (
-            <Alert color="red" icon={<WarningCircleIcon size={20} />} title="操作失败">
-              {groupError}
-            </Alert>
-          )}
-
-          <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="sm">
-            {groups.map((group) => (
-              <Paper key={group.id} p="md" radius="md" withBorder>
-                <Stack gap="xs" h="100%">
-                  <div className={styles.cardHeading}>
-                    <Text fw={600} size="sm">
-                      {group.name}
-                    </Text>
-                    <Text c="dimmed" size="xs">
-                      {group.code} · 排序 {group.order} · ID {group.id}
-                    </Text>
-                  </div>
-                  <Group className={styles.cardActions} gap="xs" grow>
-                    <Button
-                      leftSection={<PencilSimpleIcon size={16} />}
-                      size="xs"
-                      variant="light"
-                      onClick={() => openEditGroupModal(group)}
-                    >
-                      编辑
-                    </Button>
-                    <Button
-                      color="red"
-                      disabled={deletingGroupId !== null}
-                      loading={deletingGroupId === group.id}
-                      leftSection={<TrashIcon size={16} />}
-                      size="xs"
-                      variant="light"
-                      onClick={() => void handleGroupDelete(group)}
-                    >
-                      删除
-                    </Button>
-                  </Group>
-                </Stack>
-              </Paper>
-            ))}
-          </SimpleGrid>
-          {!loading && groups.length === 0 && (
-            <Text c="dimmed" py="md" ta="center">
-              暂无分组
-            </Text>
-          )}
-          {loading && (
-            <Text c="dimmed" py="md" ta="center">
-              正在加载分组…
-            </Text>
-          )}
-        </Stack>
-      </Paper>
-
-      <Paper className={styles.section} p={{ base: 'md', sm: 'lg' }} radius="lg" withBorder>
-        <Stack gap="md">
-          <Flex
-            align={isMobile ? 'stretch' : 'flex-end'}
-            direction={isMobile ? 'column' : 'row'}
-            gap="md"
-            justify="space-between"
-          >
-            <div>
-              <Title order={2} size="h3">
-                标记管理
-              </Title>
-              <Text c="dimmed" mt={4} size="sm">
-                管理标记代码、名称、描述和分组。删除标记会同时删除其账号关联与投票记录。共{' '}
-                {flags.length} 个。
-              </Text>
-            </div>
-            <Group gap="xs" grow={isMobile} w={isMobile ? '100%' : undefined}>
-              <Button variant="default" onClick={openImportModal}>
-                批量导入 UID
+              <div>
+                <Title order={2} size="h3">
+                  分组管理
+                </Title>
+                <Text c="dimmed" mt={4} size="sm">
+                  管理投票页面的 flag 分组。删除分组后，其下标记将变为未分组。共 {groups.length}{' '}
+                  个。
+                </Text>
+              </div>
+              <Button
+                fullWidth={isMobile}
+                leftSection={<PlusIcon size={18} />}
+                onClick={openCreateGroupModal}
+              >
+                新增分组
               </Button>
-              <Button leftSection={<PlusIcon size={18} />} onClick={openCreateModal}>
-                新增标记
-              </Button>
-            </Group>
-          </Flex>
+            </Flex>
 
-          {error && !modalOpened && (
-            <Alert color="red" icon={<WarningCircleIcon size={20} />} title="操作失败">
-              {error}
-            </Alert>
-          )}
+            {groupError && !groupModalOpened && (
+              <Alert color="red" icon={<WarningCircleIcon size={20} />} title="操作失败">
+                {groupError}
+              </Alert>
+            )}
 
-          {isMobile ? (
-            <Stack gap="sm">
-              <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
-                {flags.map((flag) => (
-                  <Paper key={flag.id} p="md" radius="md" withBorder>
-                    <Stack gap="xs" h="100%">
-                      <Group align="flex-start" gap="sm" justify="space-between" wrap="nowrap">
-                        <div className={styles.cardHeading}>
-                          <Text fw={600} size="sm">
-                            {flag.name}
-                          </Text>
-                          <Text c="dimmed" size="xs">
-                            {flag.code}
-                          </Text>
-                          <Text c="dimmed" size="xs">
-                            {flag.group?.name ?? '未分组'}
-                          </Text>
-                        </div>
-                        <Badge color={flag.recommended ? 'bilibili' : 'gray'} variant="light">
-                          {flag.recommended ? '推荐屏蔽' : '不推荐'}
-                        </Badge>
-                      </Group>
-                      <Text c="dimmed" size="sm">
-                        {flag.description}
+            <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="sm">
+              {groups.map((group) => (
+                <Paper key={group.id} p="md" radius="md" withBorder>
+                  <Stack gap="xs" h="100%">
+                    <div className={styles.cardHeading}>
+                      <Text fw={600} size="sm">
+                        {group.name}
                       </Text>
-                      <Group className={styles.cardActions} gap="xs" grow>
-                        <Button
-                          leftSection={<PencilSimpleIcon size={16} />}
-                          size="xs"
-                          variant="light"
-                          onClick={() => openEditModal(flag)}
-                        >
-                          编辑
-                        </Button>
-                        <Button
-                          color="red"
-                          disabled={deletingFlagId !== null}
-                          loading={deletingFlagId === flag.id}
-                          leftSection={<TrashIcon size={16} />}
-                          size="xs"
-                          variant="light"
-                          onClick={() => void handleDelete(flag)}
-                        >
-                          删除
-                        </Button>
-                      </Group>
-                    </Stack>
-                  </Paper>
-                ))}
-              </SimpleGrid>
-              {!loading && flags.length === 0 && (
-                <Text c="dimmed" py="md" ta="center">
-                  暂无标记
+                      <Text c="dimmed" size="xs">
+                        {group.code} · 排序 {group.order} · ID {group.id}
+                      </Text>
+                    </div>
+                    <Group className={styles.cardActions} gap="xs" grow>
+                      <Button
+                        leftSection={<PencilSimpleIcon size={16} />}
+                        size="xs"
+                        variant="light"
+                        onClick={() => openEditGroupModal(group)}
+                      >
+                        编辑
+                      </Button>
+                      <Button
+                        color="red"
+                        disabled={deletingGroupId !== null}
+                        loading={deletingGroupId === group.id}
+                        leftSection={<TrashIcon size={16} />}
+                        size="xs"
+                        variant="light"
+                        onClick={() => void handleGroupDelete(group)}
+                      >
+                        删除
+                      </Button>
+                    </Group>
+                  </Stack>
+                </Paper>
+              ))}
+            </SimpleGrid>
+            {!loading && groups.length === 0 && (
+              <Text c="dimmed" py="md" ta="center">
+                暂无分组
+              </Text>
+            )}
+            {loading && (
+              <Text c="dimmed" py="md" ta="center">
+                正在加载分组…
+              </Text>
+            )}
+          </Stack>
+        </Paper>
+
+        <Paper className={styles.section} p={{ base: 'md', sm: 'lg' }} radius="lg" withBorder>
+          <Stack gap="md">
+            <Flex
+              align={isMobile ? 'stretch' : 'flex-end'}
+              direction={isMobile ? 'column' : 'row'}
+              gap="md"
+              justify="space-between"
+            >
+              <div>
+                <Title order={2} size="h3">
+                  标记管理
+                </Title>
+                <Text c="dimmed" mt={4} size="sm">
+                  管理标记代码、名称、描述和分组。删除标记会同时删除其账号关联与投票记录。共{' '}
+                  {flags.length} 个。
                 </Text>
-              )}
-              {loading && (
-                <Text c="dimmed" py="md" ta="center">
-                  正在加载标记…
-                </Text>
-              )}
-            </Stack>
-          ) : (
-            <div className={styles.tableScroll}>
-              <Table highlightOnHover miw={860} striped>
-                <Table.Thead>
-                  <Table.Tr>
-                    <Table.Th>代码</Table.Th>
-                    <Table.Th>名称</Table.Th>
-                    <Table.Th>描述</Table.Th>
-                    <Table.Th>分组</Table.Th>
-                    <Table.Th>推荐屏蔽</Table.Th>
-                    <Table.Th />
-                  </Table.Tr>
-                </Table.Thead>
-                <Table.Tbody>
+              </div>
+              <Group gap="xs" grow={isMobile} w={isMobile ? '100%' : undefined}>
+                <Button variant="default" onClick={openImportModal}>
+                  批量导入 UID
+                </Button>
+                <Button leftSection={<PlusIcon size={18} />} onClick={openCreateModal}>
+                  新增标记
+                </Button>
+              </Group>
+            </Flex>
+
+            {error && !modalOpened && (
+              <Alert color="red" icon={<WarningCircleIcon size={20} />} title="操作失败">
+                {error}
+              </Alert>
+            )}
+
+            {isMobile ? (
+              <Stack gap="sm">
+                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
                   {flags.map((flag) => (
-                    <Table.Tr key={flag.id}>
-                      <Table.Td>{flag.code}</Table.Td>
-                      <Table.Td>{flag.name}</Table.Td>
-                      <Table.Td>{flag.description}</Table.Td>
-                      <Table.Td>{flag.group?.name ?? '未分组'}</Table.Td>
-                      <Table.Td>{flag.recommended ? '是' : '否'}</Table.Td>
-                      <Table.Td>
-                        <Group gap="xs" wrap="nowrap">
+                    <Paper key={flag.id} p="md" radius="md" withBorder>
+                      <Stack gap="xs" h="100%">
+                        <Group align="flex-start" gap="sm" justify="space-between" wrap="nowrap">
+                          <div className={styles.cardHeading}>
+                            <Text fw={600} size="sm">
+                              {flag.name}
+                            </Text>
+                            <Text c="dimmed" size="xs">
+                              {flag.code}
+                            </Text>
+                            <Text c="dimmed" size="xs">
+                              {flag.group?.name ?? '未分组'}
+                            </Text>
+                          </div>
+                          <Badge color={flag.recommended ? 'bilibili' : 'gray'} variant="light">
+                            {flag.recommended ? '推荐屏蔽' : '不推荐'}
+                          </Badge>
+                        </Group>
+                        <Text c="dimmed" size="sm">
+                          {flag.description}
+                        </Text>
+                        <Group className={styles.cardActions} gap="xs" grow>
                           <Button
                             leftSection={<PencilSimpleIcon size={16} />}
                             size="xs"
@@ -536,33 +481,92 @@ export default function AdminFlagsSection() {
                             删除
                           </Button>
                         </Group>
-                      </Table.Td>
-                    </Table.Tr>
+                      </Stack>
+                    </Paper>
                   ))}
-                  {!loading && flags.length === 0 && (
+                </SimpleGrid>
+                {!loading && flags.length === 0 && (
+                  <Text c="dimmed" py="md" ta="center">
+                    暂无标记
+                  </Text>
+                )}
+                {loading && (
+                  <Text c="dimmed" py="md" ta="center">
+                    正在加载标记…
+                  </Text>
+                )}
+              </Stack>
+            ) : (
+              <div className={styles.tableScroll}>
+                <Table highlightOnHover miw={860} striped>
+                  <Table.Thead>
                     <Table.Tr>
-                      <Table.Td colSpan={6}>
-                        <Text c="dimmed" py="md" ta="center">
-                          暂无标记
-                        </Text>
-                      </Table.Td>
+                      <Table.Th>代码</Table.Th>
+                      <Table.Th>名称</Table.Th>
+                      <Table.Th>描述</Table.Th>
+                      <Table.Th>分组</Table.Th>
+                      <Table.Th>推荐屏蔽</Table.Th>
+                      <Table.Th />
                     </Table.Tr>
-                  )}
-                  {loading && (
-                    <Table.Tr>
-                      <Table.Td colSpan={6}>
-                        <Text c="dimmed" py="md" ta="center">
-                          正在加载标记…
-                        </Text>
-                      </Table.Td>
-                    </Table.Tr>
-                  )}
-                </Table.Tbody>
-              </Table>
-            </div>
-          )}
-        </Stack>
-      </Paper>
+                  </Table.Thead>
+                  <Table.Tbody>
+                    {flags.map((flag) => (
+                      <Table.Tr key={flag.id}>
+                        <Table.Td>{flag.code}</Table.Td>
+                        <Table.Td>{flag.name}</Table.Td>
+                        <Table.Td>{flag.description}</Table.Td>
+                        <Table.Td>{flag.group?.name ?? '未分组'}</Table.Td>
+                        <Table.Td>{flag.recommended ? '是' : '否'}</Table.Td>
+                        <Table.Td>
+                          <Group gap="xs" wrap="nowrap">
+                            <Button
+                              leftSection={<PencilSimpleIcon size={16} />}
+                              size="xs"
+                              variant="light"
+                              onClick={() => openEditModal(flag)}
+                            >
+                              编辑
+                            </Button>
+                            <Button
+                              color="red"
+                              disabled={deletingFlagId !== null}
+                              loading={deletingFlagId === flag.id}
+                              leftSection={<TrashIcon size={16} />}
+                              size="xs"
+                              variant="light"
+                              onClick={() => void handleDelete(flag)}
+                            >
+                              删除
+                            </Button>
+                          </Group>
+                        </Table.Td>
+                      </Table.Tr>
+                    ))}
+                    {!loading && flags.length === 0 && (
+                      <Table.Tr>
+                        <Table.Td colSpan={6}>
+                          <Text c="dimmed" py="md" ta="center">
+                            暂无标记
+                          </Text>
+                        </Table.Td>
+                      </Table.Tr>
+                    )}
+                    {loading && (
+                      <Table.Tr>
+                        <Table.Td colSpan={6}>
+                          <Text c="dimmed" py="md" ta="center">
+                            正在加载标记…
+                          </Text>
+                        </Table.Td>
+                      </Table.Tr>
+                    )}
+                  </Table.Tbody>
+                </Table>
+              </div>
+            )}
+          </Stack>
+        </Paper>
+      </Stack>
 
       <Modal
         fullScreen={isMobile}
@@ -729,6 +733,6 @@ export default function AdminFlagsSection() {
           </Group>
         </Stack>
       </Modal>
-    </>
+    </AdminLayout>
   )
 }

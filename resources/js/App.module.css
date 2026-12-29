@@ -16,6 +16,10 @@
   flex: 1;
 }
 
+.appMain > :global(.mantine-Container-root) {
+  width: 100%;
+}
+
 .appError {
   width: min(calc(100% - 32px), 780px);
   margin: 16px auto 0;

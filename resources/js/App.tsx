@@ -16,7 +16,9 @@ import { errorMessage } from './utils/error_message.js'
 import { createReturnPath, saveReturnPath } from './utils/return_path.js'
 import styles from './App.module.css'
 
-const AdminPage = lazy(() => import('./pages/AdminPage.js'))
+const AdminFlagsPage = lazy(() => import('./pages/AdminFlagsPage.js'))
+const AdminUsersPage = lazy(() => import('./pages/AdminUsersPage.js'))
+const AdminVotesPage = lazy(() => import('./pages/AdminVotesPage.js'))
 const UserProfilePage = lazy(() => import('./pages/UserProfilePage.js'))
 
 export default function App() {
@@ -145,7 +147,22 @@ export default function App() {
           </Route>
           <Route path="/admin">
             <Suspense fallback={null}>
-              <AdminPage />
+              <AdminFlagsPage />
+            </Suspense>
+          </Route>
+          <Route path="/admin/flags">
+            <Suspense fallback={null}>
+              <AdminFlagsPage />
+            </Suspense>
+          </Route>
+          <Route path="/admin/users">
+            <Suspense fallback={null}>
+              <AdminUsersPage />
+            </Suspense>
+          </Route>
+          <Route path="/admin/votes">
+            <Suspense fallback={null}>
+              <AdminVotesPage />
             </Suspense>
           </Route>
           <Route path="/users/:userId">
