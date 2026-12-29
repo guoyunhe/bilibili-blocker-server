@@ -61,6 +61,8 @@ pnpm dev
 需要立即重新生成规则文件时，可运行 `node ace rules:export`。
 对于历史上状态为认可但没有有效投票的账号标记，可运行 `node ace vote:backfill-approved` 为其补充一条管理员赞成票（计 3 分）。
 
+账号 flag 的 `up_score`、`down_score`、`score` 和 `status` 缓存在 `accounts_flags` 表中，投票变更、删除用户、修改用户角色以及 backfill/seed 写入投票时会自动重算。
+
 社交分享预览图存放于 `public/og-image.png`，请求时以静态文件提供。规则标签更新后，可运行 `pnpm generate:og-image` 从线上 flags API 重新生成；提交更新后的图片以发布变更。
 
 ### PM2 部署

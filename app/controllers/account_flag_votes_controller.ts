@@ -1,4 +1,5 @@
 import type { HttpContext } from '@adonisjs/core/http'
+import db from '@adonisjs/lucid/services/db'
 
 import Account from '#models/account'
 import AccountFlag from '#models/account_flag'
@@ -8,7 +9,7 @@ import AccountFlagVote, {
   voteValueForDirection,
   voteWeightForRole,
 } from '#models/account_flag_vote'
-import { resolveAccountFlagStatus } from '#services/account_flag_score_service'
+import { recalculateAccountFlag } from '#services/account_flag_score_service'
 import AccountFlagVoteTransformer from '#transformers/account_flag_vote_transformer'
 import { accountUidParamsMessages, accountUidParamsValidator } from '#validators/account'
 import { accountFlagVoteValidator } from '#validators/account_flag_vote'
@@ -93,18 +94,20 @@ export default class AccountFlagVotesController {
 
     // create or update vote
     const vote = voteValueForDirection(direction, voteWeightForRole(user.role))
-    const accountFlagVote = await AccountFlagVote.firstOrNew(
-      {
-        userId: user.id,
-        accountFlagId: accountFlag.id,
-      },
-      { vote: 0 }
-    )
-    accountFlagVote.vote = voteDirectionForValue(accountFlagVote.vote) === direction ? 0 : vote
-    await accountFlagVote.save()
-
-    accountFlag.status = await resolveAccountFlagStatus(accountFlag.id)
-    await accountFlag.save()
+    const accountFlagVote = await db.transaction(async (trx) => {
+      const voteRecord = await AccountFlagVote.firstOrNew(
+        {
+          userId: user.id,
+          accountFlagId: accountFlag.id,
+        },
+        { vote: 0 },
+        { client: trx }
+      )
+      voteRecord.vote = voteDirectionForValue(voteRecord.vote) === direction ? 0 : vote
+      await voteRecord.save()
+      await recalculateAccountFlag(accountFlag.id, trx)
+      return voteRecord
+    })
 
     return serialize(AccountFlagVoteTransformer.transform(accountFlagVote).useVariant('toVote'))
   }

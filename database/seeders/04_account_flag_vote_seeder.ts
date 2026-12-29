@@ -4,6 +4,7 @@ import db from '@adonisjs/lucid/services/db'
 import Account from '#models/account'
 import Flag from '#models/flag'
 import User from '#models/user'
+import { recalculateAccountFlags } from '#services/account_flag_score_service'
 
 const seededVoteDefinitions = [
   { userEmail: 'admin@example.com', flagCode: 'aislop', vote: 3 },
@@ -82,10 +83,17 @@ export default class AccountFlagVoteSeeder extends BaseSeeder {
       }
     })
 
-    await db
-      .table('account_flag_votes')
-      .insert(votes)
-      .onConflict(['user_id', 'account_flag_id'])
-      .merge(['vote', 'updated_at'])
+    await db.transaction(async (trx) => {
+      await trx
+        .insertQuery()
+        .table('account_flag_votes')
+        .insert(votes)
+        .onConflict(['user_id', 'account_flag_id'])
+        .merge(['vote', 'updated_at'])
+      await recalculateAccountFlags(
+        accountFlags.map(({ id }) => Number(id)),
+        trx
+      )
+    })
   }
 }

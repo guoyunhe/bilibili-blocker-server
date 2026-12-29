@@ -5,6 +5,7 @@ import db from '@adonisjs/lucid/services/db'
 import AccountFlag from '#models/account_flag'
 import { adminVoteWeight, voteValueForDirection } from '#models/account_flag_vote'
 import User from '#models/user'
+import { recalculateAccountFlags } from '#services/account_flag_score_service'
 
 const batchSize = 500
 
@@ -28,18 +29,26 @@ export default class VoteBackfillApproved extends BaseCommand {
     const now = new Date()
     const vote = voteValueForDirection('up', adminVoteWeight)
     for (let index = 0; index < accountFlags.length; index += batchSize) {
-      const rows = accountFlags.slice(index, index + batchSize).map(({ id }) => ({
+      const batch = accountFlags.slice(index, index + batchSize)
+      const rows = batch.map(({ id }) => ({
         user_id: admin.id,
         account_flag_id: id,
         vote,
         created_at: now,
         updated_at: now,
       }))
-      await db
-        .table('account_flag_votes')
-        .insert(rows)
-        .onConflict(['user_id', 'account_flag_id'])
-        .merge(['vote', 'updated_at'])
+      await db.transaction(async (trx) => {
+        await trx
+          .insertQuery()
+          .table('account_flag_votes')
+          .insert(rows)
+          .onConflict(['user_id', 'account_flag_id'])
+          .merge(['vote', 'updated_at'])
+        await recalculateAccountFlags(
+          batch.map(({ id }) => id),
+          trx
+        )
+      })
     }
 
     this.logger.info(

@@ -27,18 +27,24 @@ export class AccountSchema extends BaseModel {
 }
 
 export class AccountsFlagSchema extends BaseModel {
-  static $columns = ['accountId', 'createdAt', 'flagId', 'id', 'status', 'updatedAt'] as const
+  static $columns = ['accountId', 'createdAt', 'downScore', 'flagId', 'id', 'score', 'status', 'upScore', 'updatedAt'] as const
   $columns = AccountsFlagSchema.$columns
   @column()
   declare accountId: number
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column()
+  declare downScore: number
+  @column()
   declare flagId: number
   @column({ isPrimary: true })
   declare id: number
   @column()
+  declare score: number
+  @column()
   declare status: string | null
+  @column()
+  declare upScore: number
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime
 }

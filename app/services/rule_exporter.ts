@@ -3,7 +3,6 @@ import drive from '@adonisjs/drive/services/main'
 
 import { flagApprovalScoreThreshold } from '#models/account_flag'
 import Flag from '#models/flag'
-import { weightedVoteScoreSql } from '#services/account_flag_score_service'
 
 export async function exportRules() {
   const flags = await Flag.query().select('code').orderBy('code')
@@ -12,13 +11,8 @@ export async function exportRules() {
     .from('accounts_flags')
     .join('accounts', 'accounts.id', 'accounts_flags.account_id')
     .join('flags', 'flags.id', 'accounts_flags.flag_id')
-    .leftJoin('account_flag_votes as votes', 'votes.account_flag_id', 'accounts_flags.id')
-    .leftJoin('users', 'users.id', 'votes.user_id')
+    .where('accounts_flags.score', '>=', flagApprovalScoreThreshold)
     .select('flags.code as code', 'accounts.uid as uid')
-    .groupBy('accounts_flags.id', 'flags.code', 'accounts.uid')
-    .havingRaw(`COALESCE(${weightedVoteScoreSql('votes', 'users')}, 0) >= ?`, [
-      flagApprovalScoreThreshold,
-    ])
     .orderBy('flags.code')
     .orderBy('accounts.uid')
 

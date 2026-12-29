@@ -1,6 +1,8 @@
 import type { HttpContext } from '@adonisjs/core/http'
+import db from '@adonisjs/lucid/services/db'
 
 import User from '#models/user'
+import { recalculateAccountFlags } from '#services/account_flag_score_service'
 import UserTransformer from '#transformers/user_transformer'
 
 const usersPerPage = 25
@@ -30,7 +32,21 @@ export default class AdminUsersController {
       return response.badRequest({ message: '不能删除当前登录的管理员账户' })
     }
 
-    await user.delete()
+    await db.transaction(async (trx) => {
+      const votedAccountFlags = await trx
+        .query()
+        .from('account_flag_votes')
+        .where('user_id', user.id)
+        .whereNot('vote', 0)
+        .distinct('account_flag_id')
+        .select('account_flag_id')
+
+      await User.query({ client: trx }).where('id', user.id).delete()
+      await recalculateAccountFlags(
+        votedAccountFlags.map(({ account_flag_id }) => Number(account_flag_id)),
+        trx
+      )
+    })
 
     return response.ok({ message: '用户已删除' })
   }
