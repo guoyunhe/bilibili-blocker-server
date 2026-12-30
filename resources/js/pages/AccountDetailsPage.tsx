@@ -11,6 +11,7 @@ import LevelIcon from '../components/LevelIcon.js'
 import { getAccount, type AccountDetails, type AccountFlag } from '../services/accounts.js'
 import { getFlags, sortFlagsByCode, type PublicFlag } from '../services/flags.js'
 import { errorMessage } from '../utils/error_message.js'
+import { formatFollowerCount } from '../utils/follower.js'
 import styles from './AccountDetailsPage.module.css'
 
 function mergeAccountWithFlags(account: AccountDetails, flags: PublicFlag[]): AccountDetails {
@@ -120,7 +121,7 @@ export default function AccountDetailsPage() {
                 )}
                 {account?.follower != null && (
                   <Text c="dimmed" size="sm">
-                    粉丝 {account.follower.toLocaleString()}
+                    粉丝 {formatFollowerCount(account.follower)}
                   </Text>
                 )}
               </Group>
