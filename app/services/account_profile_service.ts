@@ -4,7 +4,6 @@ const maxUsernameLength = 128
 const minLevel = 0
 const maxLevel = 6
 const maxFollower = 4_294_967_295
-const bilibiliUserInfoUrl = 'https://uapis.cn/api/v1/social/bilibili/userinfo'
 
 export type AccountProfileInput = {
   username?: string
@@ -56,31 +55,4 @@ export async function updateAccountProfile(uid: string, input: AccountProfileInp
     changed = true
   }
   if (changed) await account.save()
-}
-
-export async function syncAccountProfile(uid: string) {
-  const url = new URL(bilibiliUserInfoUrl)
-  url.searchParams.set('uid', uid)
-
-  const response = await fetch(url, {
-    headers: { accept: 'application/json' },
-    signal: AbortSignal.timeout(10_000),
-  })
-  if (!response.ok) {
-    throw new Error(`Bilibili user info API returned HTTP ${response.status} for UID ${uid}`)
-  }
-
-  const body = (await response.json()) as {
-    name?: unknown
-    level?: unknown
-    follower?: unknown
-  }
-  const username = typeof body.name === 'string' ? body.name : undefined
-  const level = normalizeAccountLevel(body.level)
-  const follower = normalizeAccountFollower(body.follower)
-  if (username === undefined && level === undefined && follower === undefined) {
-    throw new Error(`Bilibili user info API returned invalid data for UID ${uid}`)
-  }
-
-  await updateAccountProfile(uid, { username, level, follower })
 }
