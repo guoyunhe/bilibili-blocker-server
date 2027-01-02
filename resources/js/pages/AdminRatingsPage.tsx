@@ -1,12 +1,12 @@
 import {
   Alert,
   Anchor,
-  Badge,
   Button,
   Flex,
   Group,
   Pagination,
   Paper,
+  Rating,
   SimpleGrid,
   Stack,
   Table,
@@ -69,8 +69,8 @@ export default function AdminRatingsPage() {
               最近评分
             </Title>
             <Text c="dimmed" mt={4} size="sm">
-              按最后评分变更时间排序，共 {ratingPagination?.total ?? 0} 条记录；评分为 0-100
-              的整数。
+              按最后评分变更时间排序，共 {ratingPagination?.total ?? 0} 条记录；评分以 5
+              星制显示（原始分值 0-100）。
             </Text>
           </div>
           <Button
@@ -111,9 +111,17 @@ export default function AdminRatingsPage() {
                           {rating.userEmail}
                         </Text>
                       </div>
-                      <Badge color="bilibili" variant="light">
-                        {rating.rating}
-                      </Badge>
+                      <Group gap="xs" wrap="nowrap">
+                        <Rating
+                          aria-label={`${(rating.rating / 20).toFixed(1)} 星`}
+                          color="yellow"
+                          fractions={5}
+                          readOnly
+                          size="sm"
+                          value={rating.rating / 20}
+                        />
+                        <Text>{(rating.rating / 20).toFixed(1)}</Text>
+                      </Group>
                     </Group>
                     <div>
                       <Text c="dimmed" size="xs">
@@ -175,9 +183,17 @@ export default function AdminRatingsPage() {
                       />
                     </Table.Td>
                     <Table.Td>
-                      <Badge color="bilibili" variant="light">
-                        {rating.rating}
-                      </Badge>
+                      <Group gap="xs" wrap="nowrap">
+                        <Rating
+                          aria-label={`${(rating.rating / 20).toFixed(1)} 星`}
+                          color="yellow"
+                          fractions={5}
+                          readOnly
+                          size="sm"
+                          value={rating.rating / 20}
+                        />
+                        <Text>{(rating.rating / 20).toFixed(1)}</Text>
+                      </Group>
                     </Table.Td>
                     <Table.Td>{formatDate(rating.updatedAt)}</Table.Td>
                   </Table.Tr>
