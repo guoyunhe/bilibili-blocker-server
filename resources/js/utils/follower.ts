@@ -1,8 +1,22 @@
-export function formatFollowerCount(follower: number): string {
-  if (follower < 10_000) return follower.toLocaleString('zh-CN')
-  const unit = follower >= 100_000_000 ? 100_000_000 : 10_000
-  const unitLabel = follower >= 100_000_000 ? '亿' : '万'
-  const value = Math.round((follower / unit) * 10) / 10
-  const text = Number.isInteger(value) ? String(value) : value.toFixed(1)
-  return `${text}${unitLabel}`
+const compactFormatters = new Map<string, Intl.NumberFormat>()
+
+function getCompactFormatter(locale: string): Intl.NumberFormat {
+  let formatter = compactFormatters.get(locale)
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale, {
+      notation: 'compact',
+      compactDisplay: 'short',
+      useGrouping: 'always',
+    })
+    compactFormatters.set(locale, formatter)
+  }
+  return formatter
+}
+
+/** `Intl` compact notation follows CLDR data, so `zh` yields 万/亿 while `en` yields K/M/B. */
+export function formatFollowerCount(
+  follower: number,
+  locale: string = document.documentElement.lang || 'zh-CN'
+): string {
+  return getCompactFormatter(locale).format(follower)
 }
