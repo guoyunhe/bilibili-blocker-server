@@ -60,6 +60,9 @@ export interface ApiDefinition {
     votes: {
       index: typeof routes['admin.votes.index']
     }
+    ratings: {
+      index: typeof routes['admin.ratings.index']
+    }
   }
   auth: {
     register: typeof routes['auth.register']

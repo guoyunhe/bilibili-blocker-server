@@ -41,7 +41,6 @@ import {
 import { sendAddRuleUidsMessage } from '../services/extension.js'
 import { errorMessage } from '../utils/error_message.js'
 import { useIsMobile } from '../utils/use_is_mobile.js'
-import AdminLayout from './AdminLayout.js'
 import styles from './AdminLayout.module.css'
 
 type AdminFlagValues = {
@@ -318,7 +317,7 @@ export default function AdminFlagsPage() {
   }
 
   return (
-    <AdminLayout>
+    <>
       <Stack gap="xl">
         <Paper className={styles.section} p={{ base: 'md', sm: 'lg' }} radius="lg" withBorder>
           <Stack gap="md">
@@ -733,6 +732,6 @@ export default function AdminFlagsPage() {
           </Group>
         </Stack>
       </Modal>
-    </AdminLayout>
+    </>
   )
 }

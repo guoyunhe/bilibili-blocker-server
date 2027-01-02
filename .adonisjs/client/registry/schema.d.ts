@@ -379,6 +379,18 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin_votes_controller').default['index']>>>
     }
   }
+  'admin.ratings.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/admin/ratings'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin_ratings_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin_ratings_controller').default['index']>>>
+    }
+  }
   'auth.register': {
     methods: ["POST"]
     pattern: '/api/auth/register'

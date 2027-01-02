@@ -47,6 +47,20 @@ export type RecentVote = {
   updatedAt: string
 }
 
+export type RecentRating = {
+  id: number
+  userId: number
+  userName: string
+  userEmail: string
+  uid: string
+  username: string | null
+  level: number | null
+  follower: number | null
+  rating: number
+  createdAt: string
+  updatedAt: string
+}
+
 export type UserPagination = {
   total: number
   perPage: number
@@ -203,6 +217,16 @@ export async function getRecentVotes(page: number) {
     },
   })
   return readResponse<{ votes: RecentVote[]; pagination: UserPagination }>(response)
+}
+
+export async function getRecentRatings(page: number) {
+  const response = await fetch(`/api/admin/ratings?page=${page}`, {
+    headers: {
+      Accept: 'application/json',
+      ...authorizationHeader(),
+    },
+  })
+  return readResponse<{ ratings: RecentRating[]; pagination: UserPagination }>(response)
 }
 
 export async function deleteAdminUser(id: number) {

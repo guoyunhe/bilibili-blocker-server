@@ -20,7 +20,7 @@ export default function AccountIdentity({
   return (
     <>
       <Group gap="xs">
-        <Anchor component={Link} href={`/accounts/${uid}`}>
+        <Anchor component={Link} href={`~/accounts/${uid}`}>
           {username ?? uid}
         </Anchor>
         {level !== null && <LevelIcon level={level} />}

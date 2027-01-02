@@ -5,6 +5,7 @@ import { Link, Route, Switch, useLocation, useRoute, useSearch } from 'wouter'
 import AppFooter from './components/AppFooter.js'
 import AppHeader from './components/AppHeader.js'
 import AccountDetailsPage from './pages/AccountDetailsPage.js'
+import AdminLayout from './pages/AdminLayout.js'
 import EmailVerificationPage from './pages/EmailVerificationPage.js'
 import EmailVerificationSendPage from './pages/EmailVerificationSendPage.js'
 import HomePage from './pages/HomePage.js'
@@ -19,6 +20,7 @@ import styles from './App.module.css'
 const AdminFlagsPage = lazy(() => import('./pages/AdminFlagsPage.js'))
 const AdminUsersPage = lazy(() => import('./pages/AdminUsersPage.js'))
 const AdminVotesPage = lazy(() => import('./pages/AdminVotesPage.js'))
+const AdminRatingsPage = lazy(() => import('./pages/AdminRatingsPage.js'))
 const UserProfilePage = lazy(() => import('./pages/UserProfilePage.js'))
 
 export default function App() {
@@ -145,25 +147,36 @@ export default function App() {
           <Route path="/email/verification/:token">
             <EmailVerificationPage />
           </Route>
-          <Route path="/admin">
-            <Suspense fallback={null}>
-              <AdminFlagsPage />
-            </Suspense>
-          </Route>
-          <Route path="/admin/flags">
-            <Suspense fallback={null}>
-              <AdminFlagsPage />
-            </Suspense>
-          </Route>
-          <Route path="/admin/users">
-            <Suspense fallback={null}>
-              <AdminUsersPage />
-            </Suspense>
-          </Route>
-          <Route path="/admin/votes">
-            <Suspense fallback={null}>
-              <AdminVotesPage />
-            </Suspense>
+          <Route path="/admin" nest>
+            <AdminLayout>
+              <Switch>
+                <Route path="/flags">
+                  <Suspense fallback={null}>
+                    <AdminFlagsPage />
+                  </Suspense>
+                </Route>
+                <Route path="/users">
+                  <Suspense fallback={null}>
+                    <AdminUsersPage />
+                  </Suspense>
+                </Route>
+                <Route path="/votes">
+                  <Suspense fallback={null}>
+                    <AdminVotesPage />
+                  </Suspense>
+                </Route>
+                <Route path="/ratings">
+                  <Suspense fallback={null}>
+                    <AdminRatingsPage />
+                  </Suspense>
+                </Route>
+                <Route>
+                  <Suspense fallback={null}>
+                    <AdminFlagsPage />
+                  </Suspense>
+                </Route>
+              </Switch>
+            </AdminLayout>
           </Route>
           <Route path="/users/:userId">
             <Suspense fallback={null}>

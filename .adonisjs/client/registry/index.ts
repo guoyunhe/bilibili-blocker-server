@@ -192,6 +192,12 @@ const routes = {
     tokens: [{"old":"/api/admin/votes","type":0,"val":"api","end":""},{"old":"/api/admin/votes","type":0,"val":"admin","end":""},{"old":"/api/admin/votes","type":0,"val":"votes","end":""}],
     types: placeholder as Registry['admin.votes.index']['types'],
   },
+  'admin.ratings.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/admin/ratings',
+    tokens: [{"old":"/api/admin/ratings","type":0,"val":"api","end":""},{"old":"/api/admin/ratings","type":0,"val":"admin","end":""},{"old":"/api/admin/ratings","type":0,"val":"ratings","end":""}],
+    types: placeholder as Registry['admin.ratings.index']['types'],
+  },
   'auth.register': {
     methods: ["POST"],
     pattern: '/api/auth/register',

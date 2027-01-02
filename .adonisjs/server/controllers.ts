@@ -9,6 +9,7 @@ export const controllers = {
   Accounts: () => import('#controllers/accounts_controller'),
   AdminFlagGroups: () => import('#controllers/admin_flag_groups_controller'),
   AdminFlags: () => import('#controllers/admin_flags_controller'),
+  AdminRatings: () => import('#controllers/admin_ratings_controller'),
   AdminUsers: () => import('#controllers/admin_users_controller'),
   AdminVotes: () => import('#controllers/admin_votes_controller'),
   Auth: () => import('#controllers/auth_controller'),

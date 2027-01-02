@@ -1,4 +1,5 @@
 import { Button, Container, Group, Loader, Paper, Stack, Tabs, Text, Title } from '@mantine/core'
+import { StarIcon } from '@phosphor-icons/react/Star'
 import { TagIcon } from '@phosphor-icons/react/Tag'
 import { ThumbsUpIcon } from '@phosphor-icons/react/ThumbsUp'
 import { UsersIcon } from '@phosphor-icons/react/Users'
@@ -39,7 +40,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
               {!user ? '请先登录管理员账户。' : '当前账户没有管理员权限。'}
             </Text>
             {!user && (
-              <Button component={Link} href="/login">
+              <Button component={Link} href="~/login">
                 登录
               </Button>
             )}
@@ -49,8 +50,15 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     )
   }
 
+  // 嵌套路由下 useLocation 返回相对于 /admin 的路径
   const activeTab =
-    pathname === '/admin/users' ? 'users' : pathname === '/admin/votes' ? 'votes' : 'flags'
+    pathname === '/users'
+      ? 'users'
+      : pathname === '/votes'
+        ? 'votes'
+        : pathname === '/ratings'
+          ? 'ratings'
+          : 'flags'
 
   return (
     <Container className={styles.adminPage} size="xl">
@@ -67,7 +75,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         <Tabs
           value={activeTab}
           onChange={(value) => {
-            if (value) navigate(`/admin/${value}`)
+            if (value) navigate(`/${value}`)
           }}
         >
           <Tabs.List>
@@ -79,6 +87,9 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             </Tabs.Tab>
             <Tabs.Tab leftSection={<ThumbsUpIcon size={18} />} value="votes">
               最近投票
+            </Tabs.Tab>
+            <Tabs.Tab leftSection={<StarIcon size={18} />} value="ratings">
+              最近评分
             </Tabs.Tab>
           </Tabs.List>
         </Tabs>

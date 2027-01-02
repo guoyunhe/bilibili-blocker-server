@@ -37,7 +37,7 @@ Authorization: Bearer <token>
 | `GET`    | `/api/stats/marked-accounts`           | 否   | 至少有一个 flag 关联记录的账号数                                                |
 | `GET`    | `/api/stats/votes`                     | 否   | 有效投票总数                                                                    |
 
-管理员接口位于 `/api/admin/flags`、`/api/admin/flag-groups`、`/api/admin/users` 和 `/api/admin/votes`，需要 `admin` 角色。管理员路由可组合使用 `auth` 和 `admin` 中间件；修改用户角色的命令示例：
+管理员接口位于 `/api/admin/flags`、`/api/admin/flag-groups`、`/api/admin/users`、`/api/admin/votes` 和 `/api/admin/ratings`，需要 `admin` 角色。管理员路由可组合使用 `auth` 和 `admin` 中间件；修改用户角色的命令示例：
 
 ```sh
 node ace user:role user@example.com admin
